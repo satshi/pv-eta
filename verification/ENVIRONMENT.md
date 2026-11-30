@@ -41,3 +41,14 @@ ignore rules. The Lean source files, toolchain, dependency manifest, and Lean
 verification script are unchanged from the checked version recorded above.
 `SHA256SUMS` records the files in this combined distribution. The bundled paper
 source and PDF were copied unchanged from the existing manuscript artifacts.
+
+## Packaging revision of 2026-11-30
+
+`.gitignore` now excludes `.lake/`, `paper/build/`, and OS files, and the
+previously listed but missing `.gitattributes` and
+`.github/workflows/lean.yml` were added. The manuscript was revised
+(notation and an appendix on the Lean scope) and its PDF rebuilt. The README
+was updated. The Lean source files, toolchain, dependency manifest, and
+`scripts/check.sh` are unchanged from the checked version recorded above, so
+`build.txt` and `audit.txt` still apply. The workflow has not yet been run on
+GitHub. `SHA256SUMS` was regenerated for this revision.

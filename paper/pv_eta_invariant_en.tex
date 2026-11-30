@@ -114,6 +114,8 @@ Section~\ref{sec:main} states and proves the determinant theorem.
 Section~\ref{sec:pf} gives the Pfaffian construction.
 Negative mass and zero modes are treated in Section~\ref{sec:mass}.
 Section~\ref{sec:extensions} discusses extensions and limitations.
+Appendix~\ref{app:lean} describes a Lean formalization of the phase
+argument and its precise scope.
 
 \section{Geometric setting and analytic input}\label{sec:setup}
 
@@ -153,7 +155,7 @@ Introduce the heat traces
 \end{equation}
 The Weyl estimate implies
 \begin{equation}\label{eq:weyl}
- \#\{\lambda:0<|\lambda|\le R\}=O(R^n),\qquad
+ \#\{\lambda:0<|\lambda|\le\Lambda\}=O(\Lambda^n),\qquad
  A(t)=O(t^{-(n+1)/2})\quad(t\downarrow0).
 \end{equation}
 Both $T(t)$ and $A(t)$ decay exponentially as $t\to\infty$ because
@@ -218,7 +220,7 @@ Write the short-time expansion of the heat trace as
 \end{equation}
 Define
 \begin{equation}\label{eq:amplitude}
- \mathcal A(D)=
+ \mathcal N(D)=
  \exp\!\left[-\frac12\int_0^\infty Q(t)\frac{\dd t}{t}\right].
 \end{equation}
 The integral converges at both endpoints: $Q(t)/t=O(t^{-1/2})$
@@ -226,15 +228,16 @@ near zero, while $K(t)$ decays exponentially and the subtracted
 powers decay at infinity.
 
 \begin{theorem}[Determinant limit]\label{thm:main}
-For every $M>0$, the product \eqref{eq:g-def} is absolutely convergent
-and nonzero. Moreover, $g_M(D)-1$ is trace class and
+Let $D$ be as in Section~\ref{sec:setup} and assume that $D$ is
+invertible, $h=0$. Let $N>n$ be even. For every $M>0$, the product
+\eqref{eq:g-def} is absolutely convergent and nonzero. Moreover, $g_M(D)-1$ is trace class and
 \begin{equation}\label{eq:fredholm}
  Z_M(D)=\det\nolimits_F g_M(D).
 \end{equation}
 Its large-mass limit is
 \begin{equation}\label{eq:main-limit}
  \lim_{M\to\infty}Z_M(D)
- =\mathcal A(D)\exp\!\left(-\frac{\ii\pi}{2}\eta_D(0)\right).
+ =\mathcal N(D)\exp\!\left(-\frac{\ii\pi}{2}\eta_D(0)\right).
 \end{equation}
 In particular,
 \begin{equation}\label{eq:phase-limit}
@@ -254,7 +257,7 @@ If $n=3$, one may take $N=4$ and obtain
 \end{equation}
 This product satisfies \eqref{eq:main-limit} with
 \begin{equation}\label{eq:3d-amplitude}
- \mathcal A(D)=\exp\!\left[-\frac12\int_0^\infty
+ \mathcal N(D)=\exp\!\left[-\frac12\int_0^\infty
  \frac{K(t)-a_0t^{-3/2}-a_2t^{-1/2}}{t}\dd t\right].
 \end{equation}
 \end{corollary}
@@ -426,7 +429,7 @@ turns \eqref{eq:log-modulus} into the exact identity
 Since $|B_M(t)|\le2^N$, $B_M(t)\to1$ for every $t>0$, and
 $Q(t)/t$ is absolutely integrable, dominated convergence yields
 \begin{equation}\label{eq:modulus-limit}
- \lim_{M\to\infty}|Z_M(D)|=\mathcal A(D)>0.
+ \lim_{M\to\infty}|Z_M(D)|=\mathcal N(D)>0.
 \end{equation}
 Combining this with \eqref{eq:theta-limit} proves
 Theorem~\ref{thm:main} and Corollary~\ref{cor:3d}.
@@ -454,7 +457,7 @@ For comparison with a conventional normalization, define
 \begin{proposition}\label{prop:zeta}
 For invertible $D$ in the setting of Theorem~\ref{thm:main},
 \begin{equation}\label{eq:zeta-modulus}
- \mathcal A(D)=(\det\nolimits_\zeta D^2)^{1/2}.
+ \mathcal N(D)=(\det\nolimits_\zeta D^2)^{1/2}.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -507,7 +510,7 @@ convergent limit $P_M(D)$ as the spectral cutoff is removed, with
 Furthermore,
 \begin{equation}\label{eq:pf-limit}
  \lim_{M\to\infty}P_M(D)
- =\mathcal A(D)^{1/2}
+ =\mathcal N(D)^{1/2}
        \exp\!\left(-\frac{\ii\pi}{4}\eta_D(0)\right).
 \end{equation}
 The eta invariant here counts the full complex multiplicity,
@@ -526,18 +529,18 @@ Hence $A_m$ is also skew-symmetric.
 
 Let $V_\lambda$ be the eigenspace associated with a distinct real
 eigenvalue $\lambda$. It is preserved by $J$ and has even complex
-dimension, say $\dim_\C V_\lambda=2r_\lambda$.
+dimension, say $\dim_\C V_\lambda=2d_\lambda$.
 The restriction of $\omega$ to $V_\lambda$ is nondegenerate, and
 \begin{equation}\label{eq:pf-eigenspace}
  \Pf(A_m|_{V_\lambda})
- =(\lambda+\ii m)^{r_\lambda}\Pf(\omega|_{V_\lambda}).
+ =(\lambda+\ii m)^{d_\lambda}\Pf(\omega|_{V_\lambda}).
 \end{equation}
 Use the same basis for every mass on this eigenspace. In the product
 with exponents $c_j$, the factor $\Pf(\omega|_{V_\lambda})$ cancels
 because $\sum c_j=0$. Basis-change factors cancel for the same reason.
 Thus the regularized Pfaffian is
 \begin{equation}\label{eq:pf-product}
- P_M(D)=\prod_{\lambda\ \mathrm{distinct}}g_M(\lambda)^{r_\lambda}
+ P_M(D)=\prod_{\lambda\ \mathrm{distinct}}g_M(\lambda)^{d_\lambda}
  =\exp\!\left(\frac12\sum_{\lambda\ \mathrm{with\ multiplicity}}
                          \ell_M(\lambda)\right).
 \end{equation}
@@ -588,9 +591,9 @@ be nonzero, retaining the convention \eqref{eq:eta-def} for eta.
 Let $D$ be as in Section~\ref{sec:setup}, let $N>n$ be even, and
 take $c_j$ as in \eqref{eq:intro-c}. Define
 \begin{equation}\label{eq:negative-product}
- a_j=2j-1,
+ \mu_j=2j-1,
  \qquad W_M(D)=\prod_{\lambda\in\spec D}
-                       \prod_{j=0}^N(\lambda+\ii a_jM)^{c_j}.
+                       \prod_{j=0}^N(\lambda+\ii \mu_jM)^{c_j}.
 \end{equation}
 Thus the physical mass is $-M$ and all regulator masses are positive.
 For every $M>0$, this is an absolutely convergent nonzero product,
@@ -608,26 +611,26 @@ Pfaffian ratio obeys
 \end{theorem}
 
 \begin{proof}
-Since $a_j$ is affine in $j$, $\sum c_ja_j^k=0$ for $0\le k<N$.
+Since $\mu_j$ is affine in $j$, $\sum c_j\mu_j^k=0$ for $0\le k<N$.
 For $\lambda\ne0$, the logarithm
 \[
- \sum_{j=0}^Nc_j\Log(1+\ii a_jM/\lambda)
+ \sum_{j=0}^Nc_j\Log(1+\ii \mu_jM/\lambda)
 \]
 is $O_M(|\lambda|^{-N})$. This proves convergence of the nonzero
 spectral product. Its phase is handled by replacing $H_M$ with
 \begin{equation}\label{eq:H-negative}
  \widetilde H_M(t)=\sum_{j=0}^Nc_j
-                         \int_0^{a_jM}e^{-tu^2}\dd u.
+                         \int_0^{\mu_jM}e^{-tu^2}\dd u.
 \end{equation}
 The same moment cancellations give
 $\widetilde H_M(t)=O_M(t^{N/2})$ at zero, while
 \begin{equation}
  |\widetilde H_M(t)|\le 2^N\frac{\sqrt\pi}{2\sqrt t}.
 \end{equation}
-As $a_0=-1$ and $a_j>0$ for $j\ge1$,
+As $\mu_0=-1$ and $\mu_j>0$ for $j\ge1$,
 \begin{equation}\label{eq:H-negative-limit}
  \lim_{M\to\infty}\widetilde H_M(t)
- =\frac{\sqrt\pi}{2\sqrt t}\sum_{j=0}^Nc_j\sgn(a_j)
+ =\frac{\sqrt\pi}{2\sqrt t}\sum_{j=0}^Nc_j\sgn(\mu_j)
  =-\frac{\sqrt\pi}{\sqrt t}.
 \end{equation}
 Fubini's theorem and dominated convergence apply exactly as before.
@@ -636,8 +639,8 @@ determinant and $\exp(-\ii\pi\eta_D(0)/2)$ for the Pfaffian.
 
 A zero eigenvalue contributes the finite, strictly negative factor
 \begin{equation}\label{eq:zero-factor}
- \prod_{j=0}^N(\ii a_jM)^{c_j}
- =-\prod_{j=1}^Na_j^{c_j}.
+ \prod_{j=0}^N(\ii \mu_jM)^{c_j}
+ =-\prod_{j=1}^N\mu_j^{c_j}.
 \end{equation}
 The determinant therefore receives an additional sign $(-1)^h$.
 In the Pfaffian case $h$ is even, and the corresponding sign is
@@ -682,15 +685,15 @@ The phase follows from \eqref{eq:theta-heat} because the heat trace
 $T(t)$ is unchanged by removal of the kernel. For the modulus, let
 \[
  S(t)=\sum_{k=0}^r a_{2k}t^{k-n/2},\qquad
- R(t)=K(t)-h-S(t)+h\mathbf1_{(0,1)}(t).
+ \widetilde Q(t)=K(t)-h-S(t)+h\mathbf1_{(0,1)}(t).
 \]
-Then $R(t)/t$ is absolutely integrable: at zero $R(t)=O(t^{1/2})$,
+Then $\widetilde Q(t)/t$ is absolutely integrable: at zero $\widetilde Q(t)=O(t^{1/2})$,
 and at infinity $K(t)-h$ decays exponentially while $S(t)$ decays
 as negative powers. The same finite-mass calculation and
 Lemma~\ref{lem:heat-moments} give
 \begin{equation}\label{eq:primed-log}
  \log|Z'_M(D)|
- =-\frac12\int_0^\infty B_M(t)R(t)\frac{\dd t}{t}
+ =-\frac12\int_0^\infty B_M(t)\widetilde Q(t)\frac{\dd t}{t}
    +\frac h2\int_0^1 B_M(t)\frac{\dd t}{t}.
 \end{equation}
 The first integral has a finite limit by dominated convergence.
@@ -705,7 +708,7 @@ at infinity,
 \end{equation}
 Thus \eqref{eq:primed-modulus} holds with
 \begin{equation}\label{eq:C-primed}
- C_N(D)=\exp\!\left[-\frac12\int_0^\infty R(t)\frac{\dd t}{t}
+ C_N(D)=\exp\!\left[-\frac12\int_0^\infty \widetilde Q(t)\frac{\dd t}{t}
                               +\frac h2\beta_N\right].
 \end{equation}
 The Pfaffian assertion follows by the eigenspace construction of
@@ -864,6 +867,43 @@ The finite-product convergence proofs give an explicit link between
 the physical eta phases of \cite{Witten,WY} and the heat-kernel
 results of \cite{BF,Ponge}. Their hypotheses also make precise the
 distinction from the determinant-line constructions of \cite{DF,FM}.
+
+\appendix
+\section{Formal verification in Lean}\label{app:lean}
+
+The phase argument of Section~\ref{sec:main} has been formalized in
+Lean~4 with mathlib; the source is available at
+\url{https://github.com/satshi/pv-eta}. The formal statement is
+abstract: it takes a sequence $(\lambda_k)$ of nonzero real numbers,
+counted with full complex multiplicity, and a regulator with positive
+scales $b_j$ and real weights $c_j$, $1\le j\le N$, satisfying
+$\sum_{j\ge1}c_j=-1$. It assumes, as explicit hypotheses,
+\begin{enumerate}
+\item $\sum_k|\lambda_k|e^{-t\lambda_k^2}<\infty$ for every $t>0$;
+\item $\int_0^\infty|H_M(t)|A(t)\dd t<\infty$ for every $M>0$,
+ the grouped majorant \eqref{eq:fubini};
+\item $\int_0^\infty t^{-1/2}|T(t)|\dd t<\infty$, as in \eqref{eq:BF}.
+\end{enumerate}
+Under these hypotheses the following are proved: the scalar identity
+\eqref{eq:arctan} for either sign of $\lambda$; the limit
+\eqref{eq:H-limit} and the uniform bound
+$|H_M(t)|\le(\sum_j|c_j|)\sqrt\pi/(2\sqrt t)$; the representation
+\eqref{eq:theta-heat} with absolute convergence of the arctangent
+series; the limit \eqref{eq:theta-limit} along real $M\to\infty$,
+with $\eta_D(0)$ replaced by the heat expression \eqref{eq:eta-heat};
+and, for integer weights, convergence of the product of normalized
+grouped factors $g_M(\lambda_k)/|g_M(\lambda_k)|$ to
+$\exp(-\ii\pi\eta_{\mathrm{heat}}/2)$. The moment identities are
+formalized for $N=4$ only.
+
+The following are \emph{not} formalized: the Weyl estimate and
+Theorem~\ref{thm:BF}, which supply the hypotheses above for a
+geometric Dirac operator; Lemma~\ref{lem:eta}; the modulus results of
+Section~\ref{sec:main}; the Pfaffian construction of
+Section~\ref{sec:pf}; and the negative-mass and zero-mode results of
+Section~\ref{sec:mass}. The only global axioms used are the standard
+foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}).
 
 \clearpage
 \begin{thebibliography}{9}

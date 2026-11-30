@@ -1,3 +1,12 @@
+# Lean / Lake build output
+.lake/
+lake-packages/
+build/
+
+# Paper build directory (the versioned PDF in paper/ is tracked)
+paper/build/
+
+# LaTeX intermediates
 *.aux
 *.dvi
 *.log
@@ -8,3 +17,8 @@
 *.bbl
 *.blg
 *.fls
+
+# OS / editor files
+.DS_Store
+*~
+.vscode/

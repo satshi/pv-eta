@@ -65,8 +65,9 @@ cp paper/build/pv_eta_invariant_en.pdf paper/pv_eta_invariant_en.pdf
 ```
 
 The manuscript's author field is currently empty; fill it in before publication.
-The manuscript presents the ordinary mathematical argument. The narrower Lean
-verification boundary is documented below.
+The manuscript presents the ordinary mathematical argument. Its Appendix A
+summarizes the narrower Lean verification boundary, which is documented in
+detail below.
 
 ## Build and check the Lean formalization
 
@@ -92,6 +93,10 @@ Commit the manifest. Do not run `lake update` merely to reproduce the recorded
 build: dependency updates should be deliberate and separately checked.
 
 ## Main statement
+
+Notation: the manuscript indexes the PV terms by $0\le j\le N$, with the
+physical term at $j=0$. In Lean, `Regulator` stores only the regulator terms,
+indexed by `Fin N`; index `j` there corresponds to $j+1$ in the manuscript.
 
 Let the nonzero real eigenvalues, counted with their **full complex
 multiplicity**, be a sequence `λ : ℕ → ℝ`. Write
@@ -247,7 +252,8 @@ The recorded dependencies are the standard Lean foundations:
 `./scripts/check.sh` builds the library, checks the audit file with warnings
 regarded as errors, and verifies this allowed axiom list. It does not rely on
 searching source text alone to detect missing proofs. The recorded local build
-and audit output are in [`verification/`](verification/).
+and audit output are in [`verification/`](verification/); `build.txt` keeps
+only the final lines of the build log.
 
 Axiom auditing does **not** audit the meaning of a theorem or remove its local
 hypotheses. Review `SpectralHypotheses` and the actual theorem signatures before
@@ -269,6 +275,8 @@ A suitably limited description is:
 
 - E. Witten, *Fermion Path Integrals and Topological Phases*,
   [arXiv:1508.04715](https://arxiv.org/abs/1508.04715), especially §2.1.3.
+- E. Witten and K. Yonekura, *Anomaly Inflow and the η-Invariant*,
+  [arXiv:1909.08775](https://arxiv.org/abs/1909.08775).
 - J.-M. Bismut and D. S. Freed, *The Analysis of Elliptic Families II: Dirac
   Operators, Eta Invariants, and the Holonomy Theorem*, Commun. Math. Phys.
   **107** (1986), 103–163.
