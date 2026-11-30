@@ -1,6 +1,5 @@
-✔ [2422/2427] Built PVEta.Symmetric
-✔ [2423/2427] Built PVEta.Statements
-✔ [2424/2427] Built PVEta.NonVacuity
-✔ [2425/2427] Built PVEta.PaperChecks
-✔ [2426/2427] Built PVEta
+✔ [2425/2429] Built PVEta.WeylBF
+✔ [2426/2429] Built PVEta.BinomialMoments
+✔ [2427/2429] Built PVEta.Statements
+✔ [2428/2429] Built PVEta
 Build completed successfully.

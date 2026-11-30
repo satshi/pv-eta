@@ -7,7 +7,7 @@ Current verification date: 2026-11-30.
   pinned source (the prebuilt mathlib cache was not used).
 - Command: `bash scripts/check.sh`, that is, `lake build` followed by
   `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Result: the build succeeded and the axiom audit passed for 176 kernel-safe
+- Result: the build succeeded and the axiom audit passed for 210 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
@@ -19,9 +19,10 @@ they are not logical constants usable in safe proofs. The principal theorems'
 axiom lists are also printed individually. Local theorem hypotheses are not
 axioms and remain visible in the source and README.
 
-This is a local Lean check, not a recorded GitHub Actions run or an independent
-second-kernel verification. The supplied workflow reproduces the ordinary Lean
-build and the same dependency audit on a standard GitHub runner.
+This record is of a local Lean check. The same build and dependency audit
+also passed on a standard GitHub Actions runner on 2026-11-30 (workflow
+`Lean verification`; see the repository's Actions page, which keeps the logs).
+Neither run is an independent second-kernel verification.
 
 ## Earlier verification of 2026-10-08
 
@@ -72,4 +73,16 @@ previously existing Lean files, the toolchain, the dependency manifest, and
 The manuscript was revised (notation, and Appendix A on the scope of the Lean
 formalization) and its PDF rebuilt; the README was updated accordingly.
 `build.txt` and `audit.txt` are the output of the 2026-11-30 check above, and
-`SHA256SUMS` was regenerated. The GitHub workflow has not yet been run.
+`SHA256SUMS` was regenerated. The GitHub workflow then ran successfully on the
+pushed revision.
+
+## Weyl and Bismut–Freed form (2026-11-30)
+
+`WeylBF.lean` derives `SpectralHypotheses` from Weyl-type summability
+`∑|λ_k|^{-s} < ∞` and a Bismut–Freed-type bound `|T(t)| ≤ C t^α`, given vanishing
+odd regulator moments. `BinomialMoments.lean` proves the binomial moment identity
+for every `N` and the resulting main theorem for even-order binomial regulators.
+Both are imported from `PVEta.lean`; `Audit.lean` and `Statements.lean` cover the
+new principal results. No previously existing proof was changed. `build.txt`,
+`audit.txt`, and `SHA256SUMS` record the check of this revision described at the
+top of this file.

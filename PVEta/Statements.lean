@@ -1,4 +1,4 @@
-import PVEta.Product
+import PVEta.BinomialMoments
 
 /-!
 # Pinned statements
@@ -98,5 +98,34 @@ example (R : Regulator) (ev : ℕ → ℝ) (hs : SpectralHypotheses ev R.kernel)
     Tendsto (fun M => unitPhase (R.phaseLift ev M / 2)) atTop
       (𝓝 (unitPhase (-(Real.pi / 4) * etaHeat ev))) :=
   R.tendsto_halfPhase ev hs
+
+/-! ## The Weyl and Bismut–Freed form -/
+
+/-- (W) and (BF), together with `Q` vanishing odd moments, imply the four hypotheses. -/
+example (R : Regulator) (Q : ℕ) (hQ : 0 < Q)
+    (hmom : ∀ q < Q, ∑ j, R.weight j * R.scale j ^ (2 * q + 1) = 0)
+    (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
+    (s : ℝ) (hs : 0 < s) (hsQ : s < 2 * (Q : ℝ) + 1)
+    (hW : Summable fun k => (|ev k| ^ s)⁻¹)
+    (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α) :
+    SpectralHypotheses ev R.kernel :=
+  R.spectralHypotheses_of_weyl_bf Q hQ hmom ev h0 s hs hsQ hW C α hα hBF
+
+/-- `∑_{j=0}^N (-1)^j binom(N, j) j^k = 0` for `k < N`. -/
+example (N k : ℕ) (hk : k < N) :
+    ∑ j ∈ Finset.range (N + 1), (-1 : ℤ) ^ j * (N.choose j : ℤ) * (j : ℤ) ^ k = 0 :=
+  altMoment_eq_zero N k hk
+
+/-- Theorem 3.1, phase part, for the binomial regulator of order `2r`. -/
+example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
+    (s : ℝ) (hs : 0 < s) (hsr : s < 2 * (r : ℝ) + 1)
+    (hW : Summable fun k => (|ev k| ^ s)⁻¹)
+    (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α) :
+    Tendsto (fun M : ℝ => ∏' k, normalize (groupedFactor (binomialRegulator (2 * r) (by omega))
+        (fun j => coefficient (2 * r) (j.val + 1)) M (ev k))) atTop
+      (𝓝 (unitPhase (-(Real.pi / 2) * etaHeat ev))) :=
+  binomialRegulator_tendsto_of_weyl_bf r hr ev h0 s hs hsr hW C α hα hBF
 
 end PVEta

@@ -56,3 +56,11 @@ run_cmd do
 #print axioms PVEta.etaHeat_shiftedSpectrum
 #print axioms PVEta.orderFour_pairedSpectrum_phase
 #print axioms PVEta.orderFour_shiftedSpectrum_phase
+-- Weyl and Bismut–Freed type input (WeylBF.lean, BinomialMoments.lean)
+#print axioms PVEta.Regulator.abs_kernel_le_pow
+#print axioms PVEta.Regulator.spectralHypotheses_of_weyl_bf
+#print axioms PVEta.Regulator.tendsto_normalized_product_of_weyl_bf
+#print axioms PVEta.orderFour_tendsto_of_weyl_bf
+#print axioms PVEta.altMoment_eq_zero
+#print axioms PVEta.binomialRegulator_odd_moment
+#print axioms PVEta.binomialRegulator_tendsto_of_weyl_bf

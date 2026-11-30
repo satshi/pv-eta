@@ -893,8 +893,23 @@ series; the limit \eqref{eq:theta-limit} along real $M\to\infty$,
 with $\eta_D(0)$ replaced by the heat expression \eqref{eq:eta-heat};
 and, for integer weights, convergence of the product of normalized
 grouped factors $g_M(\lambda_k)/|g_M(\lambda_k)|$ to
-$\exp(-\ii\pi\eta_{\mathrm{heat}}/2)$. The moment identities are
-formalized for $N=4$ only.
+$\exp(-\ii\pi\eta_{\mathrm{heat}}/2)$.
+
+These hypotheses are in turn derived from the analytic input of
+Section~\ref{sec:setup}. Suppose that the odd moments
+$\sum_{j\ge1}c_jb_j^{2q+1}$ vanish for $q<Q$, that
+$\sum_k|\lambda_k|^{-s}<\infty$ for some $0<s<2Q+1$, and that
+$|T(t)|\le Ct^{\alpha}$ for $0<t\le1$ with $\alpha>-1/2$. Then all three
+hypotheses hold. The proof establishes \eqref{eq:H-small} in the form
+$|H_M(t)|\le K_Mt^Q$ for small $t$, together with
+$A(t)\le C't^{-(1+s)/2}$. The moment identity \eqref{eq:moments} is
+proved for every $N$, so for even $N$ the binomial regulator has $Q=N/2$
+and the condition on $s$ becomes $0<s<N+1$. The Weyl estimate
+\eqref{eq:weyl} gives the summability for every $s>n$, and
+Theorem~\ref{thm:BF} gives the bound with $\alpha=1/2$. Hence, for even
+$N>n$, the phase limit \eqref{eq:phase-limit} is formally verified for
+every eigenvalue sequence that satisfies these two inputs, with
+$\eta_D(0)$ given by the heat expression \eqref{eq:eta-heat}.
 
 Several explicit formulas of the manuscript are checked separately: the
 rational form \eqref{eq:3d-product}, the constant $2^N-1$ in
@@ -911,9 +926,9 @@ $\eta_{\mathrm{heat}}=1$, and the normalized product tends to
 $e^{-\ii\pi/2}$. This toy spectrum does not satisfy the Weyl estimate of a
 Dirac operator; it serves only as a consistency and sign check.
 
-The following are \emph{not} formalized: the Weyl estimate and
-Theorem~\ref{thm:BF}, which supply the hypotheses above for a
-geometric Dirac operator; Lemma~\ref{lem:eta}; the modulus results of
+The following are \emph{not} formalized: the Weyl estimate
+\eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
+which supply the two inputs above; Lemma~\ref{lem:eta}; the modulus results of
 Section~\ref{sec:main}; the Pfaffian construction of
 Section~\ref{sec:pf}; and the negative-mass and zero-mode results of
 Section~\ref{sec:mass} apart from the algebraic identity \eqref{eq:zero-factor}. The only global axioms used are the standard

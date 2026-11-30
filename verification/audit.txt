@@ -1,5 +1,5 @@
 Build completed successfully.
-Axiom audit passed for 176 kernel-safe PVEta declarations.
+Axiom audit passed for 210 kernel-safe PVEta declarations.
 'PVEta.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.scalar_arctan_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,3 +29,10 @@ Axiom audit passed for 176 kernel-safe PVEta declarations.
 'PVEta.etaHeat_shiftedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_pairedSpectrum_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_shiftedSpectrum_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.Regulator.abs_kernel_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.Regulator.spectralHypotheses_of_weyl_bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.Regulator.tendsto_normalized_product_of_weyl_bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.orderFour_tendsto_of_weyl_bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.altMoment_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.binomialRegulator_odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.binomialRegulator_tendsto_of_weyl_bf' depends on axioms: [propext, Classical.choice, Quot.sound]

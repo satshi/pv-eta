@@ -1,5 +1,7 @@
 # Pauli–Villars phases and the eta invariant
 
+[![Lean verification](https://github.com/satshi/pv-eta/actions/workflows/lean.yml/badge.svg)](https://github.com/satshi/pv-eta/actions/workflows/lean.yml)
+
 The English manuscript *Finite Pauli–Villars Products and the Eta Invariant*,
 together with a Lean 4 formalization of its analytic phase-convergence argument.
 
@@ -12,13 +14,17 @@ Pauli–Villars product** to a heat-defined eta invariant.
 
 The code proves the scalar arctangent identity, the regulator-kernel estimates,
 the exchange of a spectral sum with an integral, convergence of the real phase
-lift, and convergence of the corresponding infinite product. It is a companion
+lift, and convergence of the corresponding infinite product. It also derives
+the hypotheses of that theorem from Weyl- and Bismut–Freed-type bounds. It is a companion
 to the expository manuscript *Finite Pauli–Villars Products and the Eta Invariant*.
 It is not a claim of a new geometric eta-invariant theorem.
 
-**Scope:** the formal theorem assumes explicitly stated spectral summability and
-absolute-integrability hypotheses. It does **not** formalize the construction of
-a Dirac operator, Weyl's law, the Bismut–Freed heat-kernel estimate, or the
+**Scope:** the main theorem is proved in two forms: under four explicit
+summability and integrability hypotheses, and under the two analytic inputs
+those hypotheses come from, Weyl-type summability $\sum_k|\lambda_k|^{-s}<\infty$
+and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. It does **not** formalize the
+construction of a Dirac operator, the proofs that a Dirac operator satisfies
+these two inputs (Weyl's law and the Bismut–Freed theorem), or the
 identification of the heat integral with the meromorphic spectral eta function.
 In particular, do not describe this repository as a complete formalization of
 Witten's fermion partition-function construction.
@@ -29,7 +35,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -161,6 +167,31 @@ Search for **`PVEta.Regulator.tendsto_normalized_product`** in
 Lean's order-independent `HasProd` sense. The theorem does not assert convergence
 of the *unnormalized* determinant or its modulus.
 
+### Weyl and Bismut–Freed form
+
+The four conditions follow from two standard inputs. Suppose that $Q\ge1$ odd
+regulator moments vanish, $\sum_jc_jb_j^{2q+1}=0$ for $q<Q$, and that
+
+$$
+\sum_k|\lambda_k|^{-s}<\infty\quad(0<s<2Q+1),\qquad
+|T(t)|\le Ct^{\alpha}\quad(0<t\le1,\ \alpha>-\tfrac12).
+$$
+
+Then `SpectralHypotheses` holds (`Regulator.spectralHypotheses_of_weyl_bf`). The
+proof shows $|H_M(t)|\le K_Mt^Q$ near $t=0$, equation (3.18) of the manuscript,
+and $A(t)\le C't^{-(1+s)/2}$, and splits the time integrals at a point $t_0>0$.
+For the binomial regulator of even order $N=2r$, the moments
+$\sum_{j=0}^N(-1)^j\binom Nj j^k$ vanish for $k<N$ (`altMoment_eq_zero`), so
+$Q=r$ and the condition on $s$ reads $0<s<N+1$. Search for
+**`PVEta.binomialRegulator_tendsto_of_weyl_bf`** in
+[`PVEta/BinomialMoments.lean`](PVEta/BinomialMoments.lean); the order-four case is
+`orderFour_tendsto_of_weyl_bf`, which needs $0<s<5$.
+
+For a Dirac operator on a closed $n$-manifold, Weyl's law gives the first input
+for every $s>n$, and the Bismut–Freed theorem gives the second with
+$\alpha=1/2$; an even $N>n$, as in the manuscript, therefore suffices. These two
+facts about Dirac operators are not formalized.
+
 ## What the proof actually checks
 
 | Component | Formal status | Main declarations |
@@ -179,8 +210,12 @@ of the *unnormalized* determinant or its modulus.
 | Symmetric spectrum: $T=0$, $\eta_{\mathrm{heat}}=0$, and $\Theta_M=0$ at every mass (Section 6.2) | Proved, with no summability assumption | `heatTrace_eq_zero_of_symmetric`, `etaHeat_eq_zero_of_symmetric`, `Regulator.phaseLift_eq_zero_of_symmetric` |
 | $\sum_k 1/\lvert\lambda_k\rvert<\infty$ implies conditions 1–3 for every regulator | Proved | `spectralHypotheses_of_summable_inv` |
 | The four hypotheses are satisfiable, also with $\eta_{\mathrm{heat}}\ne0$ | Proved for $\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=0$, limit $1$) and $\lbrace1\rbrace\cup\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=1$, limit $e^{-i\pi/2}$) | `pairedSpectrum_hypotheses`, `shiftedSpectrum_hypotheses`, `etaHeat_shiftedSpectrum`, `orderFour_shiftedSpectrum_phase` |
-| Weyl estimates imply conditions 2–3 | **Not formalized** | External spectral analysis |
-| Bismut–Freed estimate implies condition 4 | **Not formalized** | External geometric analysis |
+| Weyl-type summability $\sum_k\lvert\lambda_k\rvert^{-s}<\infty$ and $Q$ vanishing odd moments imply conditions 1–3, via $\lvert H_M(t)\rvert\le K_Mt^Q$ | Proved for $0<s<2Q+1$ | `Regulator.abs_kernel_le_pow`, `Regulator.absolute_integrable_of_weyl`, `summable_abs_mode_of_weyl` |
+| Bismut–Freed-type bound $\lvert T(t)\rvert\le Ct^\alpha$ on $(0,1]$ implies condition 4 | Proved for $\alpha>-1/2$ | `eta_integrable_of_weyl_bf` |
+| Main theorem from these two inputs | Proved for every regulator with vanishing odd moments, every even-order binomial regulator, and `orderFour` | `Regulator.tendsto_normalized_product_of_weyl_bf`, `binomialRegulator_tendsto_of_weyl_bf`, `orderFour_tendsto_of_weyl_bf` |
+| Binomial moments $\sum_{j=0}^N(-1)^j\binom Nj j^k=0$ for $k<N$ | Proved for every $N$ | `altMoment_eq_zero`, `binomialRegulator_odd_moment` |
+| Weyl's law for a Dirac operator | **Not formalized** | External spectral analysis |
+| Bismut–Freed small-time estimate for a Dirac operator | **Not formalized** | External geometric analysis |
 | Heat eta equals analytically continued spectral eta at zero | **Not formalized** | External Mellin-transform argument |
 | Pfaffians, determinant lines, boundaries, and the zero-mode analysis beyond the algebraic factor (5.7) | **Not formalized** | External geometry |
 
@@ -207,21 +242,22 @@ eigenvalue $+1$ gives the limit $e^{-i\pi/2}$.
 For an invertible geometric Dirac operator on a closed odd-dimensional manifold,
 the usual route to the hypotheses is:
 
-- the Weyl estimate gives heat-trace summability;
-- cancellation of sufficiently many binomial moments gives the small-time
-  bound for the grouped absolute majorant in condition 3;
-- the Bismut–Freed estimate supplies the integrability in condition 4;
+- the Weyl estimate gives $\sum_k|\lambda_k|^{-s}<\infty$ for every $s>n$;
+- the Bismut–Freed estimate gives $T(t)=O(t^{1/2})$;
+- cancellation of the binomial moments turns these two bounds into conditions
+  1–4;
 - the Mellin representation identifies $\eta_{\mathrm{heat}}$ with $\eta_D(0)$.
 
-These steps are discussed in the [manuscript](paper/pv_eta_invariant_en.pdf) and the references below; this
-repository leaves them outside the Lean boundary. No geometric theorem is
+The third step is formalized (see *Weyl and Bismut–Freed form* above). The other
+three are discussed in the [manuscript](paper/pv_eta_invariant_en.pdf) and the
+references below; this repository leaves them outside the Lean boundary. No geometric theorem is
 silently imported through a custom `axiom` declaration.
 
 `binomialRegulator N hN` implements the nonphysical weights
 $c_j=(-1)^j\binom Nj$, $1\le j\le N$, with scales $b_j=j$.
-The constructor only checks the normalization of the weights. The geometric
-application additionally chooses even $N>\dim Y$ and establishes the spectral
-hypotheses.
+The constructor only checks the normalization of the weights; the cancellation
+of the moments of degree $<N$ is `altMoment_eq_zero`. The geometric application
+chooses even $N>\dim Y$.
 
 `orderFour` gives the weights $(-4,6,-4,1)$ and scales $(1,2,3,4)$. For $x\ne0$
 its grouped factor equals the familiar expression (`orderFour_groupedFactor`)
@@ -271,9 +307,9 @@ only the final lines of the build log.
 
 Axiom auditing does **not** audit the meaning of a theorem or remove its local
 hypotheses. Review `SpectralHypotheses` and the actual theorem signatures before
-citing the result. The GitHub Actions workflow is provided for independent
-reproduction; inclusion of the workflow is not a claim that a hosted CI run has
-already occurred.
+citing the result. The GitHub Actions workflow reruns the build and the axiom
+audit on every push to `main` and on every pull request; the badge at the top
+of this file shows the result of the latest run.
 
 This repository was written with AI assistance and checked by Lean. Kernel
 checking establishes the formal implications; mathematical review is still
@@ -282,8 +318,8 @@ needed to assess their correspondence with the intended geometric statement.
 A suitably limited description is:
 
 > The scalar identities and the spectral phase-convergence argument are
-> formally verified in Lean, under explicitly stated spectral summability and
-> absolute heat-integrability hypotheses.
+> formally verified in Lean, assuming Weyl-type summability of the spectrum and
+> a Bismut–Freed-type small-time bound on the heat trace.
 
 ## References
 
