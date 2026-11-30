@@ -6,4 +6,6 @@ import PVEta.WeylBF
 import PVEta.BinomialMoments
 import PVEta.EtaFunction
 import PVEta.NegativeMass
+import PVEta.Modulus
+import PVEta.Pfaffian
 import PVEta.Statements

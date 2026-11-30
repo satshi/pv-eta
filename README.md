@@ -3,7 +3,8 @@
 [![Lean verification](https://github.com/satshi/pv-eta/actions/workflows/lean.yml/badge.svg)](https://github.com/satshi/pv-eta/actions/workflows/lean.yml)
 
 The English manuscript *Finite Pauli–Villars Products and the Eta Invariant*,
-together with a Lean 4 formalization of its analytic phase-convergence argument.
+together with a Lean 4 formalization of its analytic convergence arguments: the
+phase, the modulus, and the spectral part of the Pfaffian construction.
 
 - [Read the paper (PDF)](paper/pv_eta_invariant_en.pdf).
 - [Edit the paper (LaTeX)](paper/pv_eta_invariant_en.tex).
@@ -15,7 +16,9 @@ Pauli–Villars product** to a heat-defined eta invariant.
 The code proves the scalar arctangent identity, the regulator-kernel estimates,
 the exchange of a spectral sum with an integral, convergence of the real phase
 lift, and convergence of the corresponding infinite product. It also derives
-the hypotheses of that theorem from Weyl- and Bismut–Freed-type bounds. It is a companion
+the hypotheses of that theorem from Weyl- and Bismut–Freed-type bounds, proves
+the modulus limit and the full limit of the unnormalized product, and proves the
+Pfaffian identities of Section 4. It is a companion
 to the expository manuscript *Finite Pauli–Villars Products and the Eta Invariant*.
 It is not a claim of a new geometric eta-invariant theorem.
 
@@ -26,7 +29,10 @@ and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. From the same two inputs 
 proves Lemma 2.2 of the manuscript: the spectral eta series continues
 holomorphically to $\operatorname{Re}s>-1-2\alpha$ and its value at $0$ is the heat
 expression $\eta_{\mathrm{heat}}$. It also proves the phase part of Theorem 5.1:
-negative physical mass, with zero modes allowed. It does **not** formalize the construction of a
+negative physical mass, with zero modes allowed. Given in addition a heat-trace
+expansion $K(t)=\sum_m a_mt^{-(m+1/2)}+Q(t)$ with $Q(t)/t$ integrable, it proves the
+full limit (3.5) of Theorem 3.1, including the modulus $\mathcal N$, and the
+corresponding Pfaffian limit of Theorem 4.1. It does **not** formalize the construction of a
 Dirac operator or the proofs that a Dirac operator satisfies these two inputs
 (Weyl's law and the Bismut–Freed theorem).
 In particular, do not describe this repository as a complete formalization of
@@ -38,7 +44,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -167,8 +173,9 @@ $$
 
 Search for **`PVEta.Regulator.tendsto_normalized_product`** in
 [`PVEta/Product.lean`](PVEta/Product.lean). The finite-mass product exists in
-Lean's order-independent `HasProd` sense. The theorem does not assert convergence
-of the *unnormalized* determinant or its modulus.
+Lean's order-independent `HasProd` sense. This theorem concerns the phase only;
+the unnormalized product and its modulus are treated in
+[`PVEta/Modulus.lean`](PVEta/Modulus.lean), described below.
 
 ### Weyl and Bismut–Freed form
 
@@ -240,9 +247,63 @@ whole theory above applies to it. A zero eigenvalue contributes the phase $-1$
   $0<s_0<N+1$, the limit is $\exp[-i\pi(\eta_D(0)+h)]$ with $\eta_D(0)$ the
   continued eta function at $0$.
 
-As for the massless theorem, only the phase is treated. The identification of
-the half lift with the Pfaffian ratio $W^{\mathrm{Maj}}_M$ requires the
-construction of Section 4, which is not formalized.
+Only the phase is treated here; the modulus of the massive product is not
+formalized. For the Pfaffian ratio $W^{\mathrm{Maj}}_M$ the half lift above is the
+spectral side; the eigenspace identities of Section 4 are described below.
+
+### The modulus and the unnormalized product
+
+`Modulus.lean` follows Section 3.3. With $B_M(t)=1+\sum_jc_je^{-tb_j^2M^2}$ and
+$K(t)=\sum_ke^{-t\lambda_k^2}$:
+
+- `frullani`: Frullani's identity (3.25),
+  $\int_0^\infty e^{-tx^2}(1-e^{-ta})\,dt/t=\log(1+a/x^2)$;
+- `Regulator.hasSum_logModulus`, `Regulator.modulus_integrable_of_weyl`: equation (3.26),
+  $\sum_\lambda\log|g_M(\lambda)|=-\tfrac12\int_0^\infty B_M(t)K(t)\,dt/t$, absolutely
+  convergent when $P$ even moments vanish and $\sum_k|\lambda_k|^{-s}<\infty$ with
+  $0<s<2P$; here $B_M(t)=O(t^P)$ at zero (`Regulator.abs_heatB_le_pow`);
+- `Regulator.integral_heatB_rpow`: Lemma 3.3,
+  $\int_0^\infty t^{-1-p/2}B_M(t)\,dt=0$ for odd $p$. The proof writes $B_M$ as a
+  combination of Taylor remainders of $e^{-x}$ and uses only scaling, with no
+  analytic continuation of the gamma function;
+- `Regulator.tendsto_logModulus`: equations (3.29)–(3.30). If
+  $K(t)=\sum_{m\le r}a_mt^{-(m+1/2)}+Q(t)$ with $Q(t)/t$ integrable (`heatS`), then
+  $\log|Z_M|\to-\tfrac12\int_0^\infty Q(t)\,dt/t$;
+- `Regulator.groupedFactor_eq_exp`, `Regulator.hasProd_groupedFactor`: the unnormalized
+  product $Z_M=\prod_\lambda g_M(\lambda)$ converges, with value
+  $\exp(\sum\log|g_M|+i\Theta_M)$;
+- `Regulator.tendsto_product`, `binomialRegulator_tendsto_product`: **Theorem 3.1,
+  equation (3.5)**, $Z_M\to\mathcal N\,e^{-i\pi\eta/2}$ with
+  $\mathcal N=\exp(-\tfrac12\int_0^\infty Q(t)\,dt/t)$. For the binomial regulator of
+  order $N=2n$ and an operator in dimension $2r+1<N$, the inputs are (W) with
+  $0<s<N$, (BF), and the heat-trace expansion.
+
+The trace-class statement and Fredholm determinant (3.4), and the comparison with
+the zeta-regularized determinant (Proposition 3.4), are not formalized.
+
+### Pfaffians
+
+`Pfaffian.lean` follows Section 4.
+
+- `Quaternionic`: an antiunitary $J$ with $J^2=-1$, condition (4.1), on a complex
+  inner product space. `Quaternionic.omega_swap` and `Quaternionic.formA_swap`: the forms
+  $\omega(u,v)=\langle Ju,v\rangle$ and $A_m(u,v)=\omega(u,(D+im)v)$ of (4.2) are
+  skew-symmetric, using (4.5).
+- `pfaffian`: the Pfaffian of $(A(v_a,v_b))$ for an ordered list $v$, by expansion along
+  the first entry. `Quaternionic.pfaffian_formA`: on eigenvectors of $D$,
+  $\mathrm{Pf}(A_m)=(\lambda+im)^d\,\mathrm{Pf}(\omega)$, equation (4.6).
+- `Quaternionic.pfaffian_omega_quatList`: on an orthonormal list
+  $e_1,Je_1,\dots,e_d,Je_d$, $\mathrm{Pf}(\omega)=1$.
+  `Quaternionic.pfaffian_ratio_quatList`: the PV combination of Pfaffians on such an
+  eigenspace is $g_M(\lambda)^d$; $\mathrm{Pf}(\omega)$ cancels because $\sum c_j=0$.
+- `binomialRegulator_pfaffian`: list each $J$-pair of eigenvalues once, so that the full
+  spectrum is `pairSpectrum`. The regularized Pfaffian $P_M=\prod_kg_M(\lambda_k)$,
+  equation (4.7), satisfies $P_M^2=Z_M$, (4.3), and
+  $P_M\to\mathcal N^{1/2}e^{-i\pi\eta/4}$, (4.4), with $\mathcal N$ and $\eta$ those of
+  the full spectrum.
+
+Not formalized: the decomposition of the Hilbert space into eigenspaces of $D$, and
+the existence of an orthonormal basis $e_1,Je_1,\dots$ in each eigenspace.
 
 ## What the proof actually checks
 
@@ -270,7 +331,13 @@ construction of Section 4, which is not formalized.
 | Bismut–Freed small-time estimate for a Dirac operator | **Not formalized** | External geometric analysis |
 | Heat eta equals analytically continued spectral eta at zero (Lemma 2.2), from the same two inputs | Proved; continuation to $\operatorname{Re}s>-1-2\alpha$, unique by the identity theorem | `etaMellin_eq_etaSeries`, `etaMellin_differentiableOn`, `etaMellin_zero`, `eq_etaHeat_of_continuation`, `binomialRegulator_tendsto_spectralEta` |
 | Negative physical mass with $h$ zero modes (Theorem 5.1, phase part): phase limit $\exp[-i\pi(\eta+h)]$, and the half lift with $h=2d$ | Proved, both from conditions 1–4 and from the Weyl and Bismut–Freed inputs | `normalize_negMassFactor`, `normalize_negMassFactor_zero`, `negMass_tendsto`, `negMass_tendsto_halfPhase`, `negMass_tendsto_spectralEta` |
-| Pfaffian construction (identification of a half lift with a Pfaffian ratio), determinant lines, boundaries, and the modulus of the massive product | **Not formalized** | External geometry |
+| Frullani identity and $\log\lvert Z_M\rvert=-\tfrac12\int B_MK\,dt/t$, (3.25)–(3.26) | Proved; absolute convergence from (W) and vanishing even moments | `frullani`, `Regulator.hasSum_logModulus`, `Regulator.modulus_integrable_of_weyl` |
+| Vanishing heat moments (Lemma 3.3) | Proved for every odd $p$ below the number of vanishing moments | `integral_rpow_mul_one_add_sum_exp`, `Regulator.integral_heatB_rpow` |
+| Modulus limit $\lvert Z_M\rvert\to\mathcal N$ and full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$ (Theorem 3.1, (3.5), (3.30)) | Proved, given a heat-trace expansion with $Q(t)/t$ integrable | `Regulator.tendsto_logModulus`, `Regulator.tendsto_product`, `Regulator.tendsto_norm_product`, `binomialRegulator_tendsto_product` |
+| Pfaffian identities (4.2), (4.5), (4.6), $\mathrm{Pf}(\omega)=1$, eigenspace ratio $g_M(\lambda)^d$ | Proved on a complex inner product space | `Quaternionic.omega_swap`, `Quaternionic.formA_swap`, `Quaternionic.pfaffian_formA`, `Quaternionic.pfaffian_omega_quatList`, `Quaternionic.pfaffian_ratio_quatList` |
+| Pfaffian limit (Theorem 4.1, (4.3)–(4.4)) | Proved for a $J$-paired spectrum | `binomialRegulator_pfaffian` |
+| Trace class and Fredholm determinant (3.4); zeta determinant (Proposition 3.4); modulus of primed and massive products (Proposition 5.2, Theorem 5.1) | **Not formalized** | |
+| Eigenspace decomposition and quaternionic bases for a Dirac operator; determinant lines, boundaries | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
 
@@ -332,17 +399,18 @@ e^{i\Theta_M/2}\longrightarrow e^{-i\pi\eta_{\mathrm{heat}}/4},
 \qquad (e^{i\Theta_M/2})^2=e^{i\Theta_M}.
 $$
 
-This is a statement about a specified real half lift. Identifying it with a
-Majorana Pfaffian requires the real/quaternionic structure, spectral pairing, and
-compatible Pfaffian normalization. None of those geometric constructions is
-formalized here. A principal square root of the determinant is not substituted
-for a Pfaffian.
+This is a statement about a specified real half lift. `Pfaffian.lean` connects it
+with Pfaffians: for a $J$-paired spectrum the regularized Pfaffian has phase
+lift $\Theta_M/2$ of the full spectrum, its square is $Z_M$, and on each eigenspace
+the PV combination of Pfaffians is $g_M(\lambda)^d$. The decomposition of an actual
+Dirac operator into such eigenspaces is not formalized. A principal square root of
+the determinant is not substituted for a Pfaffian.
 
 Zero modes are excluded from the massless theorem; a primed spectrum may be
 used after removing them. With negative physical mass, zero modes are included:
 each contributes the phase $-1$, and the phase limit is
-$\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$ (`negMass_tendsto`). The code does not
-reconstruct the full partition function or its modulus.
+$\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$ (`negMass_tendsto`). The modulus of the primed
+and massive products (Proposition 5.2, Theorem 5.1) is not formalized.
 
 ## Trust and verification
 
@@ -373,11 +441,13 @@ needed to assess their correspondence with the intended geometric statement.
 
 A suitably limited description is:
 
-> The spectral phase-convergence argument, including the identification of the
-> limit with $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
-> function and the negative-mass phase $\exp[-i\pi(\eta_D(0)+h)]$ with $h$ zero
-> modes, is formally verified in Lean, assuming Weyl-type summability of the
-> spectrum and a Bismut–Freed-type small-time bound on the heat trace.
+> The spectral convergence arguments of the manuscript are formally verified in
+> Lean: the phase limit $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
+> function, the negative-mass phase $\exp[-i\pi(\eta_D(0)+h)]$ with $h$ zero modes,
+> the full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$, and the Pfaffian limit for a
+> $J$-paired spectrum. They assume Weyl-type summability of the spectrum, a
+> Bismut–Freed-type small-time bound on the heat trace and, for the modulus, a
+> heat-trace expansion; these inputs are not formalized for Dirac operators.
 
 ## References
 

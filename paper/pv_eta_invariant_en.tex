@@ -871,7 +871,7 @@ distinction from the determinant-line constructions of \cite{DF,FM}.
 \appendix
 \section{Formal verification in Lean}\label{app:lean}
 
-The phase arguments of Sections~\ref{sec:main} and~\ref{sec:mass} have been formalized in
+The convergence arguments of Sections~\ref{sec:main}, \ref{sec:pf} and~\ref{sec:mass} have been formalized in
 Lean~4 with mathlib; the source is available at
 \url{https://github.com/satshi/pv-eta}. The formal statement is
 abstract: it takes a sequence $(\lambda_k)$ of nonzero real numbers,
@@ -934,6 +934,34 @@ normalized product tends to $\exp[-\ii\pi(\eta_D(0)+h)]$, which is
 the half lift $\exp(\ii\widetilde\Theta_M)$ tends to
 $\exp[-\ii\pi(\eta_D(0)+h)/2]$, the right-hand side of \eqref{eq:negative-pf}.
 
+The modulus argument of Section~\ref{sec:main} is formalized as well. Frullani's
+identity \eqref{eq:frullani} is proved, and from it \eqref{eq:log-modulus} with an
+absolutely convergent integral: if the even moments $\sum_jc_jb_j^{2q}$ vanish for
+$0<q<P$, then $B_M(t)=O(t^P)$ at zero, and $\sum_k|\lambda_k|^{-s}<\infty$ with
+$0<s<2P$ suffices. Lemma~\ref{lem:heat-moments} is proved for every odd $p$ below the
+number of vanishing moments. Instead of integrating by parts, the proof writes
+$B_M(t)=\sum_jc_j\psi(m_j^2t)$, where $\psi$ is a Taylor remainder of $e^{-x}$, and
+uses only the scaling of the integral, so that the integral is a fixed constant
+times $\sum_jc_jm_j^p=0$. Assume the heat expansion $K(t)=\sum_ka_{2k}t^{k-n/2}+Q(t)$
+with $\int_0^\infty|Q(t)|\dd t/t<\infty$, as in \eqref{eq:K-expansion}. Then
+\eqref{eq:modulus-Q} and \eqref{eq:modulus-limit} are proved. The unnormalized
+product \eqref{eq:g-def} converges for every $M>0$, and the limit
+\eqref{eq:main-limit} holds with $\mathcal N(D)$ as in \eqref{eq:amplitude}. For the
+binomial regulator of even order $N$ and odd $n<N$, the inputs are the Weyl
+summability with $0<s<N$, the bound of Theorem~\ref{thm:BF}, and this heat expansion.
+
+For Theorem~\ref{thm:pf}, the finite-dimensional identities are formalized on a
+complex inner product space with an antiunitary $J$, $J^2=-1$. The forms $\omega$ and
+$A_m$ of \eqref{eq:omega} are skew-symmetric, using \eqref{eq:omega-D}. With the
+Pfaffian defined by expansion along the first row, \eqref{eq:pf-eigenspace} holds on
+eigenvectors of $D$. On an orthonormal list $e_1,Je_1,\dots,e_d,Je_d$ of eigenvectors,
+$\Pf(\omega)=1$, and the PV combination of the Pfaffians of $A_{m_j}$ is
+$g_M(\lambda)^d$. For the spectral part, each $J$-pair of eigenvalues is listed once.
+The product $P_M$ of \eqref{eq:pf-product} then converges, and
+$P_M^2=Z_M$ for the full spectrum, which is \eqref{eq:pf-square}. Under the
+inputs of the previous paragraph for the full spectrum,
+$P_M\to\mathcal N(D)^{1/2}\exp(-\ii\pi\eta_D(0)/4)$, which is \eqref{eq:pf-limit}.
+
 Several explicit formulas of the manuscript are checked separately: the
 rational form \eqref{eq:3d-product}, the constant $2^N-1$ in
 \eqref{eq:H-majorant}, the values $\Gamma(-1/2)=-2\sqrt\pi$ and
@@ -951,11 +979,13 @@ Dirac operator; it serves only as a consistency and sign check.
 
 The following are \emph{not} formalized: the Weyl estimate
 \eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
-which supply the two inputs above; the modulus results of
-Section~\ref{sec:main} and the convergence of the unnormalized product in
-Theorem~\ref{thm:negative}; and the Pfaffian construction of
-Section~\ref{sec:pf}, which identifies a Pfaffian ratio with the corresponding
-half lift. The only global axioms used are the standard
+which supply the two inputs above; the heat expansion \eqref{eq:K-expansion};
+the trace-class statement \eqref{eq:fredholm}; Proposition~\ref{prop:zeta}; the
+modulus statements of Theorem~\ref{thm:negative} and
+Proposition~\ref{prop:primed}; the decomposition of the Hilbert space into
+eigenspaces of $D$ and the existence of orthonormal bases
+$e_1,Je_1,\dots$ in them; and the criteria of Section~\ref{sec:extensions}. The
+only global axioms used are the standard
 foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).
 

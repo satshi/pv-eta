@@ -1,4 +1,4 @@
-import PVEta.NegativeMass
+import PVEta.Pfaffian
 
 /-!
 # Pinned statements
@@ -10,7 +10,7 @@ documentation cannot drift silently from the code.
 -/
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology BigOperators
+open scoped Topology BigOperators InnerProductSpace
 namespace PVEta
 
 /-! ## Definitions -/
@@ -219,5 +219,138 @@ example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
           ∏' k, normalize (negMassFactor (2 * r) M (ev k))) atTop
         (𝓝 (unitPhase (-Real.pi * (η + h)))) :=
   negMass_tendsto_spectralEta r hr ev h0 s0 hs0 hsr hW C α hα hBF G hG hGs h
+
+/-! ## The modulus (Section 3.3, Theorem 3.1) -/
+
+example (ev : ℕ → ℝ) (t : ℝ) : heatK ev t = ∑' k, Real.exp (-t * ev k ^ 2) := rfl
+
+/-- `B_M(t) = ∑_{j=0}^N c_j e^{-t m_j²}` with `c_0 = 1`, `m_0 = 0`. -/
+example (R : Regulator) (M t : ℝ) :
+    R.heatB M t = 1 + ∑ j, R.weight j * Real.exp (-t * (R.scale j * M) ^ 2) := rfl
+
+/-- `log|g_M(x)| = (1/2) ∑_j c_j log(1 + (b_j M/x)²)`. -/
+example (R : Regulator) (M x : ℝ) :
+    R.logModulus M x = (1 / 2) * ∑ j, R.weight j * Real.log (1 + (R.scale j * M / x) ^ 2) :=
+  rfl
+
+/-- The subtracted heat terms `∑_{m ≤ r} a_m t^{-(m+1/2)}`. -/
+example (coef : ℕ → ℝ) (r : ℕ) (t : ℝ) :
+    heatS coef r t = ∑ m ∈ Finset.range (r + 1), coef m * t ^ (-((m : ℝ) + 1 / 2)) := rfl
+
+/-- The modulus of a grouped factor. -/
+example (R : Regulator) (c : Fin R.count → ℤ) (hc : ∀ j, R.weight j = (c j : ℝ)) (M x : ℝ) :
+    groupedFactor R c M x =
+      Complex.exp ((R.logModulus M x : ℂ) + (R.angle M x : ℂ) * Complex.I) :=
+  R.groupedFactor_eq_exp c hc M x
+
+/-- Frullani's identity. -/
+example (x a : ℝ) (hx : x ≠ 0) (ha : 0 ≤ a) :
+    (∫ t in Ioi 0, (1 - Real.exp (-t * a)) / t * Real.exp (-t * x ^ 2)) =
+      Real.log (1 + a / x ^ 2) :=
+  frullani x a hx ha
+
+/-- Lemma 3.3: the heat moments of `B_M` vanish. -/
+example (R : Regulator) (M : ℝ) (hM : 0 < M) (m : ℕ)
+    (hmomE : ∀ q, 0 < q → q ≤ m → ∑ j, R.weight j * R.scale j ^ (2 * q) = 0)
+    (hmomO : ∑ j, R.weight j * R.scale j ^ (2 * m + 1) = 0) :
+    IntegrableOn (fun t => t ^ (-1 - ((m : ℝ) + 1 / 2)) * R.heatB M t) (Ioi 0) ∧
+    (∫ t in Ioi 0, t ^ (-1 - ((m : ℝ) + 1 / 2)) * R.heatB M t) = 0 :=
+  R.integral_heatB_rpow M hM m hmomE hmomO
+
+/-- Equation (3.30): `∑_λ log|g_M(λ)| → -(1/2) ∫_0^∞ Q(t) dt/t`. -/
+example (R : Regulator) (P : ℕ) (hP : 0 < P)
+    (hmomE : ∀ q, 0 < q → q < P → ∑ j, R.weight j * R.scale j ^ (2 * q) = 0)
+    (r : ℕ) (hrP : r < P) (hmomO : ∀ m ≤ r, ∑ j, R.weight j * R.scale j ^ (2 * m + 1) = 0)
+    (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s : ℝ) (hs : 0 < s) (hsP : s < 2 * (P : ℝ))
+    (hW : Summable fun k => (|ev k| ^ s)⁻¹) (coef : ℕ → ℝ)
+    (hQ : Integrable (fun t => t⁻¹ * (heatK ev t - heatS coef r t)) heatMeasure) :
+    Tendsto (fun M : ℝ => ∑' k, R.logModulus M (ev k)) atTop
+      (𝓝 (-(1 / 2) * ∫ t in Ioi 0, t⁻¹ * (heatK ev t - heatS coef r t))) :=
+  R.tendsto_logModulus P hP hmomE r hrP hmomO ev h0 s hs hsP hW coef hQ
+
+/-- Theorem 3.1, equation (3.5), for the binomial regulator of order `2n`. -/
+example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s : ℝ) (hs : 0 < s)
+    (hsn : s < 2 * (n : ℝ)) (hW : Summable fun k => (|ev k| ^ s)⁻¹) (C α : ℝ)
+    (hα : -(1 / 2) < α) (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (coef : ℕ → ℝ)
+    (hQ : Integrable (fun t => t⁻¹ * (heatK ev t - heatS coef r t)) heatMeasure) :
+    Tendsto (fun M : ℝ => ∏' k, groupedFactor (binomialRegulator (2 * n) (by omega))
+        (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)) atTop
+      (𝓝 (((Real.exp (-(1 / 2) * ∫ t in Ioi 0, t⁻¹ * (heatK ev t - heatS coef r t)) : ℝ) : ℂ) *
+        unitPhase (-(Real.pi / 2) * etaHeat ev))) :=
+  binomialRegulator_tendsto_product n r hrn ev h0 s hs hsn hW C α hα hBF coef hQ
+
+/-! ## Pfaffians (Section 4, Theorem 4.1) -/
+
+example {ι R : Type*} [CommRing R] (A : ι → ι → R) : pfaffian A [] = 1 := by
+  rw [pfaffian]
+
+example {ι R : Type*} [CommRing R] (A : ι → ι → R) (i : ι) (rest : List ι) :
+    pfaffian A (i :: rest) = ∑ k : Fin rest.length,
+      (-1) ^ (k : ℕ) * A i (rest.get k) * pfaffian A (rest.eraseIdx k) := by
+  rw [pfaffian]
+
+section
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (Q : Quaternionic E)
+
+example (u v : E) : Q.omega u v = ⟪Q.J u, v⟫_ℂ := rfl
+
+example (D : E → E) (m : ℝ) (u v : E) :
+    Q.formA D m u v = Q.omega u (D v + (Complex.I * m) • v) := rfl
+
+/-- `ω` and `A_m` are skew-symmetric. -/
+example (u v : E) : Q.omega v u = -Q.omega u v := Q.omega_swap u v
+
+example (D : E → E) (hD : ∀ u v, ⟪D u, v⟫_ℂ = ⟪u, D v⟫_ℂ)
+    (hJD : ∀ u, Q.J (D u) = D (Q.J u)) (m : ℝ) (u v : E) :
+    Q.formA D m v u = -Q.formA D m u v :=
+  Q.formA_swap D hD hJD m u v
+
+/-- Equation (4.6). -/
+example (D : E → E) (μ m : ℝ) (l : List E) (hl : ∀ v ∈ l, D v = (μ : ℂ) • v) :
+    pfaffian (Q.formA D m) l =
+      ((μ : ℂ) + Complex.I * m) ^ (l.length / 2) * pfaffian Q.omega l :=
+  Q.pfaffian_formA D μ m l hl
+
+/-- `Pf(ω) = 1` on an orthonormal list `e₁, Je₁, …, e_d, Je_d`. -/
+example (es : List E) (horth : (Q.quatList es).Pairwise fun u v => ⟪u, v⟫_ℂ = 0)
+    (hnorm : ∀ e ∈ es, ⟪e, e⟫_ℂ = 1) :
+    pfaffian Q.omega (Q.quatList es) = 1 :=
+  Q.pfaffian_omega_quatList es horth hnorm
+
+/-- The PV ratio of Pfaffians on one eigenspace is `g_M(μ)^d`. -/
+example (R : Regulator) (c : Fin R.count → ℤ) (hc : ∀ j, R.weight j = (c j : ℝ))
+    (D : E → E) (hJD : ∀ u, Q.J (D u) = D (Q.J u)) (μ M : ℝ) (hμ : μ ≠ 0) (es : List E)
+    (hes : ∀ e ∈ es, D e = (μ : ℂ) • e)
+    (horth : (Q.quatList es).Pairwise fun u v => ⟪u, v⟫_ℂ = 0)
+    (hnorm : ∀ e ∈ es, ⟪e, e⟫_ℂ = 1) :
+    pfaffian (Q.formA D 0) (Q.quatList es) *
+        ∏ j, pfaffian (Q.formA D (R.scale j * M)) (Q.quatList es) ^ c j =
+      groupedFactor R c M μ ^ es.length :=
+  Q.pfaffian_ratio_quatList R c hc D hJD μ M hμ es hes horth hnorm
+
+end
+
+example (ev : ℕ → ℝ) (i : ℕ) : pairSpectrum ev i = ev (i / 2) := rfl
+
+/-- Theorem 4.1, spectral part: `P_M² = Z_M` and `P_M → 𝒩^{1/2} e^{-iπη/4}`. -/
+example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ)
+    (h0 : ∀ i, pairSpectrum ev i ≠ 0) (s : ℝ) (hs : 0 < s) (hsn : s < 2 * (n : ℝ))
+    (hW : Summable fun i => (|pairSpectrum ev i| ^ s)⁻¹) (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace (pairSpectrum ev) t| ≤ C * t ^ α)
+    (coef : ℕ → ℝ)
+    (hQ : Integrable (fun t => t⁻¹ * (heatK (pairSpectrum ev) t - heatS coef r t))
+      heatMeasure) :
+    (∀ M : ℝ, 0 < M →
+      HasProd (fun i => groupedFactor (binomialRegulator (2 * n) (by omega))
+          (fun j => coefficient (2 * n) (j.val + 1)) M (pairSpectrum ev i))
+        ((∏' k, groupedFactor (binomialRegulator (2 * n) (by omega))
+          (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)) ^ 2)) ∧
+    Tendsto (fun M : ℝ => ∏' k, groupedFactor (binomialRegulator (2 * n) (by omega))
+        (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)) atTop
+      (𝓝 (((Real.exp (-(1 / 4) * ∫ t in Ioi 0,
+          t⁻¹ * (heatK (pairSpectrum ev) t - heatS coef r t)) : ℝ) : ℂ) *
+        unitPhase (-(Real.pi / 4) * etaHeat (pairSpectrum ev)))) :=
+  binomialRegulator_pfaffian n r hrn ev h0 s hs hsn hW C α hα hBF coef hQ
 
 end PVEta

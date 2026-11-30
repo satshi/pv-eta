@@ -83,3 +83,29 @@ run_cmd do
 #print axioms PVEta.negMass_tendsto
 #print axioms PVEta.negMass_tendsto_halfPhase
 #print axioms PVEta.negMass_tendsto_spectralEta
+-- The modulus, Theorem 3.1 (Modulus.lean)
+#print axioms PVEta.frullani
+#print axioms PVEta.Regulator.logModulus_eq_integral
+#print axioms PVEta.Regulator.hasSum_logModulus
+#print axioms PVEta.Regulator.abs_heatB_le_pow
+#print axioms PVEta.Regulator.modulus_integrable_of_weyl
+#print axioms PVEta.integral_rpow_mul_one_add_sum_exp
+#print axioms PVEta.Regulator.integral_heatB_rpow
+#print axioms PVEta.Regulator.hasSum_logModulus_of_weyl
+#print axioms PVEta.Regulator.tendsto_logModulus
+#print axioms PVEta.Regulator.groupedFactor_eq_exp
+#print axioms PVEta.Regulator.hasProd_groupedFactor
+#print axioms PVEta.Regulator.tendsto_product
+#print axioms PVEta.Regulator.tendsto_norm_product
+#print axioms PVEta.binomialRegulator_moment
+#print axioms PVEta.binomialRegulator_tendsto_product
+-- Pfaffians, Theorem 4.1 (Pfaffian.lean)
+#print axioms PVEta.pfaffian_congr_smul
+#print axioms PVEta.Quaternionic.omega_swap
+#print axioms PVEta.Quaternionic.formA_swap
+#print axioms PVEta.Quaternionic.pfaffian_formA
+#print axioms PVEta.Quaternionic.pfaffian_ratio
+#print axioms PVEta.Quaternionic.pfaffian_omega_quatList
+#print axioms PVEta.Quaternionic.pfaffian_ratio_quatList
+#print axioms PVEta.etaHeat_pair
+#print axioms PVEta.binomialRegulator_pfaffian

@@ -7,7 +7,7 @@ Current verification date: 2026-11-30.
   pinned source (the prebuilt mathlib cache was not used).
 - Command: `bash scripts/check.sh`, that is, `lake build` followed by
   `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Result: the build succeeded and the axiom audit passed for 265 kernel-safe
+- Result: the build succeeded and the axiom audit passed for 408 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
@@ -110,3 +110,20 @@ imported from `PVEta.lean`; `Audit.lean` and `Statements.lean` cover its princip
 results. No previously existing proof was changed. The manuscript's Appendix A and
 the README were updated and the PDF rebuilt. `build.txt`, `audit.txt`, and
 `SHA256SUMS` record the check of this revision described at the top of this file.
+
+## The modulus and Pfaffians (2026-11-30)
+
+`Modulus.lean` formalizes the modulus argument of Section 3: Frullani's identity
+(3.25), the heat representation (3.26) of `log|Z_M|` with its absolute majorant from
+Weyl-type summability and vanishing even moments, Lemma 3.3 for every odd power below
+the number of vanishing moments, and, given a heat-trace expansion with `Q(t)/t`
+integrable, the modulus limit (3.29)–(3.30) and the full limit (3.5) of Theorem 3.1 for
+the unnormalized product. `Pfaffian.lean` formalizes the Pfaffian identities of Section 4
+on a complex inner product space with an antiunitary `J`, `J² = -1`: skew-symmetry of
+`ω` and `A_m`, equation (4.6), `Pf(ω) = 1` on an orthonormal list `e₁, Je₁, …`, the
+eigenspace ratio `g_M(λ)^d`, and, for a `J`-paired spectrum, `P_M² = Z_M` and the limit
+(4.4). Both files are imported from `PVEta.lean`; `Audit.lean` and `Statements.lean`
+cover their principal results. No previously existing proof was changed. The
+manuscript's Appendix A and the README were updated and the PDF rebuilt. `build.txt`,
+`audit.txt`, and `SHA256SUMS` record the check of this revision described at the top of
+this file.
