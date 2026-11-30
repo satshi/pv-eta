@@ -908,8 +908,17 @@ and the condition on $s$ becomes $0<s<N+1$. The Weyl estimate
 \eqref{eq:weyl} gives the summability for every $s>n$, and
 Theorem~\ref{thm:BF} gives the bound with $\alpha=1/2$. Hence, for even
 $N>n$, the phase limit \eqref{eq:phase-limit} is formally verified for
-every eigenvalue sequence that satisfies these two inputs, with
-$\eta_D(0)$ given by the heat expression \eqref{eq:eta-heat}.
+every eigenvalue sequence that satisfies these two inputs.
+
+Lemma~\ref{lem:eta} is formalized from the same two inputs. The eta series
+\eqref{eq:eta-def}, written as $\sum_k\lambda_k(\lambda_k^2)^{-(s+1)/2}$, agrees
+with the Mellin representation \eqref{eq:mellin} for $\Re s>s_0$; the latter
+is holomorphic for $\Re s>-1-2\alpha$, that is $\Re s>-2$ when $\alpha=1/2$,
+and its value at $s=0$ is the heat expression \eqref{eq:eta-heat}. By the
+identity theorem every holomorphic continuation of the series to this
+half-plane takes the same value at $0$. The phase limit is therefore
+formally verified with $\eta_D(0)$ itself, defined as the value at $0$ of
+the continued eta function.
 
 Several explicit formulas of the manuscript are checked separately: the
 rational form \eqref{eq:3d-product}, the constant $2^N-1$ in
@@ -928,7 +937,7 @@ Dirac operator; it serves only as a consistency and sign check.
 
 The following are \emph{not} formalized: the Weyl estimate
 \eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
-which supply the two inputs above; Lemma~\ref{lem:eta}; the modulus results of
+which supply the two inputs above; the modulus results of
 Section~\ref{sec:main}; the Pfaffian construction of
 Section~\ref{sec:pf}; and the negative-mass and zero-mode results of
 Section~\ref{sec:mass} apart from the algebraic identity \eqref{eq:zero-factor}. The only global axioms used are the standard

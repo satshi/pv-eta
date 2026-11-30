@@ -7,7 +7,7 @@ Current verification date: 2026-11-30.
   pinned source (the prebuilt mathlib cache was not used).
 - Command: `bash scripts/check.sh`, that is, `lake build` followed by
   `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Result: the build succeeded and the axiom audit passed for 210 kernel-safe
+- Result: the build succeeded and the axiom audit passed for 227 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
@@ -86,3 +86,14 @@ Both are imported from `PVEta.lean`; `Audit.lean` and `Statements.lean` cover th
 new principal results. No previously existing proof was changed. `build.txt`,
 `audit.txt`, and `SHA256SUMS` record the check of this revision described at the
 top of this file.
+
+## The spectral eta function (2026-11-30)
+
+`EtaFunction.lean` formalizes Lemma 2.2 of the manuscript from the same Weyl- and
+Bismut–Freed-type inputs: the eta series agrees with its Mellin representation for
+`Re s > s₀`, the Mellin representation is holomorphic for `Re s > -1 - 2α`, its value
+at `0` is `η_heat`, and every holomorphic continuation of the series to that
+half-plane takes this value at `0`. The file is imported from `PVEta.lean`;
+`Audit.lean` and `Statements.lean` cover its principal results. No previously
+existing proof was changed. `build.txt`, `audit.txt`, and `SHA256SUMS` record the
+check of this revision described at the top of this file.

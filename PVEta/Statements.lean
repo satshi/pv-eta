@@ -1,4 +1,4 @@
-import PVEta.BinomialMoments
+import PVEta.EtaFunction
 
 /-!
 # Pinned statements
@@ -127,5 +127,36 @@ example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
         (fun j => coefficient (2 * r) (j.val + 1)) M (ev k))) atTop
       (𝓝 (unitPhase (-(Real.pi / 2) * etaHeat ev))) :=
   binomialRegulator_tendsto_of_weyl_bf r hr ev h0 s hs hsr hW C α hα hBF
+
+/-! ## The spectral eta function (Lemma 2.2) -/
+
+/-- `η(s) = ∑_k λ_k (λ_k²)^{-(s+1)/2} = ∑_k sgn(λ_k)|λ_k|^{-s}`. -/
+example (ev : ℕ → ℝ) (s : ℂ) :
+    etaSeries ev s = ∑' k, (ev k : ℂ) * (((ev k ^ 2 : ℝ)) : ℂ) ^ (-((s + 1) / 2)) := rfl
+
+/-- Every holomorphic continuation of the eta series to `Re s > -1 - 2α` takes the
+value `η_heat` at `0`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
+    (s0 : ℝ) (hs0 : 0 < s0) (hW : Summable fun k => (|ev k| ^ s0)⁻¹)
+    (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G {s : ℂ | -1 - 2 * α < s.re})
+    (hGs : ∀ s : ℂ, s0 < s.re → G s = etaSeries ev s) :
+    G 0 = etaHeat ev :=
+  eq_etaHeat_of_continuation ev h0 s0 hs0 hW C α hα hBF G hG hGs
+
+/-- Theorem 3.1, phase part, stated with the continued spectral eta function. -/
+example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
+    (s0 : ℝ) (hs0 : 0 < s0) (hsr : s0 < 2 * (r : ℝ) + 1)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹)
+    (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G {s : ℂ | -1 - 2 * α < s.re})
+    (hGs : ∀ s : ℂ, s0 < s.re → G s = etaSeries ev s) :
+    ∃ η : ℝ, G 0 = η ∧
+      Tendsto (fun M : ℝ => ∏' k, normalize (groupedFactor (binomialRegulator (2 * r) (by omega))
+          (fun j => coefficient (2 * r) (j.val + 1)) M (ev k))) atTop
+        (𝓝 (unitPhase (-(Real.pi / 2) * η))) :=
+  binomialRegulator_tendsto_spectralEta r hr ev h0 s0 hs0 hsr hW C α hα hBF G hG hGs
 
 end PVEta

@@ -22,10 +22,12 @@ It is not a claim of a new geometric eta-invariant theorem.
 **Scope:** the main theorem is proved in two forms: under four explicit
 summability and integrability hypotheses, and under the two analytic inputs
 those hypotheses come from, Weyl-type summability $\sum_k|\lambda_k|^{-s}<\infty$
-and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. It does **not** formalize the
-construction of a Dirac operator, the proofs that a Dirac operator satisfies
-these two inputs (Weyl's law and the Bismut–Freed theorem), or the
-identification of the heat integral with the meromorphic spectral eta function.
+and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. From the same two inputs it
+proves Lemma 2.2 of the manuscript: the spectral eta series continues
+holomorphically to $\operatorname{Re}s>-1-2\alpha$ and its value at $0$ is the heat
+expression $\eta_{\mathrm{heat}}$. It does **not** formalize the construction of a
+Dirac operator or the proofs that a Dirac operator satisfies these two inputs
+(Weyl's law and the Bismut–Freed theorem).
 In particular, do not describe this repository as a complete formalization of
 Witten's fermion partition-function construction.
 
@@ -35,7 +37,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -192,6 +194,27 @@ for every $s>n$, and the Bismut–Freed theorem gives the second with
 $\alpha=1/2$; an even $N>n$, as in the manuscript, therefore suffices. These two
 facts about Dirac operators are not formalized.
 
+### The spectral eta function
+
+`etaSeries` is the spectral eta function
+$\eta(s)=\sum_k\lambda_k(\lambda_k^2)^{-(s+1)/2}=\sum_k\operatorname{sgn}(\lambda_k)|\lambda_k|^{-s}$
+(`etaSeries_term_ofReal`), and `etaMellin` is its Mellin representation
+$\Gamma(\tfrac{s+1}2)^{-1}\int_0^\infty t^{(s-1)/2}T(t)\,dt$. Under the same two
+inputs, with $\sum_k|\lambda_k|^{-s_0}<\infty$:
+
+- `etaMellin_eq_etaSeries`: the two agree for $\operatorname{Re}s>s_0$;
+- `etaMellin_differentiableOn`: `etaMellin` is holomorphic on
+  $\operatorname{Re}s>-1-2\alpha$, which is $\operatorname{Re}s>-2$ for $\alpha=1/2$;
+- `etaMellin_zero`: its value at $0$ is $\eta_{\mathrm{heat}}$;
+- `eq_etaHeat_of_continuation`: by the identity theorem, **every** holomorphic
+  continuation of the series to that half-plane takes the value
+  $\eta_{\mathrm{heat}}$ at $0$. This is the formal content of
+  $\eta_D(0)=\eta_{\mathrm{heat}}$.
+
+`binomialRegulator_tendsto_spectralEta` combines this with the product theorem:
+the normalized PV product tends to $\exp(-i\pi\eta_D(0)/2)$, where $\eta_D(0)$ is
+the value at $0$ of any such continuation, and that value is real.
+
 ## What the proof actually checks
 
 | Component | Formal status | Main declarations |
@@ -216,7 +239,7 @@ facts about Dirac operators are not formalized.
 | Binomial moments $\sum_{j=0}^N(-1)^j\binom Nj j^k=0$ for $k<N$ | Proved for every $N$ | `altMoment_eq_zero`, `binomialRegulator_odd_moment` |
 | Weyl's law for a Dirac operator | **Not formalized** | External spectral analysis |
 | Bismut–Freed small-time estimate for a Dirac operator | **Not formalized** | External geometric analysis |
-| Heat eta equals analytically continued spectral eta at zero | **Not formalized** | External Mellin-transform argument |
+| Heat eta equals analytically continued spectral eta at zero (Lemma 2.2), from the same two inputs | Proved; continuation to $\operatorname{Re}s>-1-2\alpha$, unique by the identity theorem | `etaMellin_eq_etaSeries`, `etaMellin_differentiableOn`, `etaMellin_zero`, `eq_etaHeat_of_continuation`, `binomialRegulator_tendsto_spectralEta` |
 | Pfaffians, determinant lines, boundaries, and the zero-mode analysis beyond the algebraic factor (5.7) | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
@@ -248,9 +271,10 @@ the usual route to the hypotheses is:
   1–4;
 - the Mellin representation identifies $\eta_{\mathrm{heat}}$ with $\eta_D(0)$.
 
-The third step is formalized (see *Weyl and Bismut–Freed form* above). The other
-three are discussed in the [manuscript](paper/pv_eta_invariant_en.pdf) and the
-references below; this repository leaves them outside the Lean boundary. No geometric theorem is
+The third and fourth steps are formalized (see *Weyl and Bismut–Freed form* and
+*The spectral eta function* above). The first two are discussed in the
+[manuscript](paper/pv_eta_invariant_en.pdf) and the references below; this
+repository leaves them outside the Lean boundary. No geometric theorem is
 silently imported through a custom `axiom` declaration.
 
 `binomialRegulator N hN` implements the nonphysical weights
@@ -317,9 +341,10 @@ needed to assess their correspondence with the intended geometric statement.
 
 A suitably limited description is:
 
-> The scalar identities and the spectral phase-convergence argument are
-> formally verified in Lean, assuming Weyl-type summability of the spectrum and
-> a Bismut–Freed-type small-time bound on the heat trace.
+> The spectral phase-convergence argument, including the identification of the
+> limit with $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
+> function, is formally verified in Lean, assuming Weyl-type summability of the
+> spectrum and a Bismut–Freed-type small-time bound on the heat trace.
 
 ## References
 

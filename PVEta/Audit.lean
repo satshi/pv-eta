@@ -64,3 +64,11 @@ run_cmd do
 #print axioms PVEta.altMoment_eq_zero
 #print axioms PVEta.binomialRegulator_odd_moment
 #print axioms PVEta.binomialRegulator_tendsto_of_weyl_bf
+-- The spectral eta function, Lemma 2.2 (EtaFunction.lean)
+#print axioms PVEta.etaSeries_term_ofReal
+#print axioms PVEta.etaMellin_eq_etaSeries
+#print axioms PVEta.etaMellin_differentiableOn
+#print axioms PVEta.etaMellin_zero
+#print axioms PVEta.etaSeries_continuation
+#print axioms PVEta.eq_etaHeat_of_continuation
+#print axioms PVEta.binomialRegulator_tendsto_spectralEta
