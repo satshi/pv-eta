@@ -1,7 +1,6 @@
 % !TeX program = pdflatex
 % Compile twice: pdflatex pv_eta_invariant_en.tex
 % Self-contained source: bibliography included; no external figures required.
-% Author and affiliation can be supplied in the author field below.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -11,6 +10,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
 \usepackage{bookmark}
 \hypersetup{pdftitle={Finite Pauli--Villars Products and the Eta Invariant},
+  pdfauthor={Satoshi Yamaguchi},
   pdfsubject={Convergent spectral determinants, Pfaffians, and large-mass limits}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,8 +40,8 @@
 \renewcommand{\headrulewidth}{0.3pt}
 
 \title{\bfseries Finite Pauli--Villars Products\\and the Eta Invariant}
-\author{}
-\date{October 8, 2026}
+\author{Satoshi Yamaguchi}
+\date{}
 
 \begin{document}
 \maketitle
@@ -68,14 +68,18 @@ specified explicitly.
 
 The phase of a fermion partition function contains information that is
 not determined by its absolute value. For a massless complex fermion,
-a familiar Pauli--Villars (PV) prescription leads to the expression
+a familiar Pauli--Villars (PV) prescription \cite{PV} leads to the expression
 \begin{equation}\label{eq:intro-phase}
  Z=|Z|\exp\!\left(-\frac{\ii\pi}{2}\eta_D(0)\right),
 \end{equation}
 where $D$ is a self-adjoint Dirac operator and the sign depends on the
-regulator-mass convention. This formula, and its Pfaffian counterpart,
-play a central role in the discussion of fermion anomalies and
-topological phases in \cite{Witten,WY}.
+regulator-mass convention; see \cite[Section~2.1.3]{Witten}. The relation between the phase of
+odd-dimensional fermion determinants and spectral asymmetry goes back
+to the study of the parity anomaly \cite{NS,Redlich,RedlichPRD} and to
+the computation of the parity-violating effective action in terms of
+the eta invariant in \cite{ADM}. This formula, and its Pfaffian
+counterpart, play a central role in the more recent discussion of
+fermion anomalies and topological phases in \cite{Witten,WY}.
 
 To make a statement such as \eqref{eq:intro-phase} precise, one must
 specify both the regularized determinant and the limiting operation.
@@ -105,7 +109,7 @@ The geometry of determinant and Pfaffian lines, including families and
 boundary problems, is developed in \cite{DF,FM}. The present paper
 concerns explicit scalar spectral products for a fixed operator and
 does not replace that geometric framework. The phase formula itself
-is established in the literature. Our aim is to exhibit a concrete
+is established in the literature \cite{ADM,Witten,WY}. Our aim is to exhibit a concrete
 finite-regulator realization and to justify each interchange of a sum,
 an integral, and a large-mass limit.
 
@@ -145,6 +149,7 @@ omitted from the eta function:
  \eta_D(s)=\sum_{\lambda\ne0}\sgn(\lambda)|\lambda|^{-s},
  \qquad \Re s>n.
 \end{equation}
+This is the eta function of Atiyah, Patodi and Singer \cite{APS}.
 We set $h=\dim_\C\ker D$ and use $\ph z=z/|z|$ for $z\ne0$.
 
 Introduce the heat traces
@@ -153,7 +158,7 @@ Introduce the heat traces
  T(t)=\Tr(De^{-tD^2}),\qquad
  A(t)=\Tr(|D|e^{-tD^2}).
 \end{equation}
-The Weyl estimate implies
+The Weyl estimate (see, e.g., \cite{BGV,Gilkey}) implies
 \begin{equation}\label{eq:weyl}
  \#\{\lambda:0<|\lambda|\le\Lambda\}=O(\Lambda^n),\qquad
  A(t)=O(t^{-(n+1)/2})\quad(t\downarrow0).
@@ -212,7 +217,7 @@ and negative coefficients specify positive and inverse determinant
 powers, respectively. The factors are combined at each eigenvalue
 before the infinite product is taken.
 
-Write the short-time expansion of the heat trace as
+Write the short-time expansion of the heat trace \cite{BGV,Gilkey} as
 \begin{equation}\label{eq:K-expansion}
  K(t)=\sum_{k=0}^r a_{2k}t^{k-n/2}+O(t^{1/2}),
  \qquad
@@ -307,7 +312,8 @@ with
 \end{equation}
 Also $\sum_\lambda|g_M(\lambda)-1|<\infty$. In a spectral basis this
 is precisely the trace-class condition for $g_M(D)-1$, and it proves
-\eqref{eq:fredholm}.
+\eqref{eq:fredholm}; see \cite[Chapter~3]{Simon} for Fredholm
+determinants.
 
 \subsection{A convergent formula for the phase}
 
@@ -448,7 +454,8 @@ particular determinant prescription.
 
 \subsection{Identification of the limiting modulus}
 
-For comparison with a conventional normalization, define
+For comparison with a conventional normalization, define the
+zeta-regularized determinant \cite{RS}
 \[
  \zeta_{D^2}(s)=\sum_\lambda(\lambda^2)^{-s},
  \qquad \det\nolimits_\zeta D^2=\exp[-\zeta_{D^2}'(0)].
@@ -808,14 +815,15 @@ $\widetilde\Gamma$ anticommutes with $\widetilde D$. Then
 \end{equation}
 The first trace vanishes by the grading. Compactness and the absence
 of fixed points give a positive lower bound on the distance from
-$x$ to $\tau x$. The usual off-diagonal Gaussian estimate, also for
-the differentiated heat kernel, bounds the second trace by
+$x$ to $\tau x$. The usual off-diagonal Gaussian estimate, which follows from finite
+propagation speed \cite{CGT} and holds also for the differentiated heat
+kernel, bounds the second trace by
 $O(t^{-L}e^{-c/t})$ for some $L$ and $c>0$.
 This proves the short-time integrability required in
 Proposition~\ref{prop:abstract}.
 
 The four-dimensional $\mathrm{Pin}^+$ Majorana system discussed in
-\cite[Appendices A and C]{Witten} provides the standard example of
+\cite[Section~4.5 and Appendices~A and~C]{Witten} provides the standard example of
 a nontrivial even-dimensional eta phase. With the operator and
 multiplicity conventions used there, the two $\mathrm{Pin}^+$
 structures on the round $\R P^4$ give $h=0$ and
@@ -872,7 +880,7 @@ distinction from the determinant-line constructions of \cite{DF,FM}.
 \section{Formal verification in Lean}\label{app:lean}
 
 The convergence arguments of Sections~\ref{sec:main}, \ref{sec:pf} and~\ref{sec:mass} have been formalized in
-Lean~4 with mathlib; the source is available at
+Lean~4 \cite{Lean4} with mathlib \cite{mathlib}; the source is available at
 \url{https://github.com/satshi/pv-eta}. The formal statement is
 abstract: it takes a sequence $(\lambda_k)$ of nonzero real numbers,
 counted with full complex multiplicity, and a regulator with positive
@@ -1012,44 +1020,135 @@ foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).
 
 \clearpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{PV}
+W.~Pauli and F.~Villars,
+\emph{On the Invariant Regularization in Relativistic Quantum Theory},
+Rev. Mod. Phys. \textbf{21} (1949), 434--444,
+\href{https://doi.org/10.1103/RevModPhys.21.434}{doi:10.1103/RevModPhys.21.434}.
 
 \bibitem{Witten}
 E.~Witten,
-\emph{Fermion Path Integrals And Topological Phases},
+\emph{Fermion Path Integrals and Topological Phases},
 Rev. Mod. Phys. \textbf{88} (2016), 035001,
+\href{https://doi.org/10.1103/RevModPhys.88.035001}{doi:10.1103/RevModPhys.88.035001},
 \href{https://arxiv.org/abs/1508.04715}{arXiv:1508.04715}.
+
+\bibitem{NS}
+A.~J.~Niemi and G.~W.~Semenoff,
+\emph{Axial-Anomaly-Induced Fermion Fractionization and Effective
+Gauge-Theory Actions in Odd-Dimensional Space-Times},
+Phys. Rev. Lett. \textbf{51} (1983), 2077,
+\href{https://doi.org/10.1103/PhysRevLett.51.2077}{doi:10.1103/PhysRevLett.51.2077}.
+
+\bibitem{Redlich}
+A.~N.~Redlich,
+\emph{Gauge Noninvariance and Parity Nonconservation of
+Three-Dimensional Fermions},
+Phys. Rev. Lett. \textbf{52} (1984), 18--21,
+\href{https://doi.org/10.1103/PhysRevLett.52.18}{doi:10.1103/PhysRevLett.52.18}.
+
+\bibitem{RedlichPRD}
+A.~N.~Redlich,
+\emph{Parity Violation and Gauge Noninvariance of the Effective Gauge
+Field Action in Three Dimensions},
+Phys. Rev. D \textbf{29} (1984), 2366--2374,
+\href{https://doi.org/10.1103/PhysRevD.29.2366}{doi:10.1103/PhysRevD.29.2366}.
+
+\bibitem{ADM}
+L.~Alvarez-Gaum\'e, S.~Della~Pietra and G.~Moore,
+\emph{Anomalies and Odd Dimensions},
+Ann. Physics \textbf{163} (1985), 288--317,
+\href{https://doi.org/10.1016/0003-4916(85)90383-5}{doi:10.1016/0003-4916(85)90383-5}.
 
 \bibitem{WY}
 E.~Witten and K.~Yonekura,
 \emph{Anomaly Inflow and the $\eta$-Invariant},
+in \emph{Memorial Volume for Shoucheng Zhang}, World Scientific,
+Singapore, 2021, pp.~283--352,
 \href{https://arxiv.org/abs/1909.08775}{arXiv:1909.08775}.
 
 \bibitem{BF}
 J.-M.~Bismut and D.~S.~Freed,
-\emph{The Analysis of Elliptic Families II. Dirac Operators,
+\emph{The Analysis of Elliptic Families~II. Dirac Operators,
 Eta Invariants, and the Holonomy Theorem},
-Commun. Math. Phys. \textbf{107} (1986), 103--163.
-\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bismfree2.pdf}{Available PDF}.
+Commun. Math. Phys. \textbf{107} (1986), 103--163,
+\href{https://doi.org/10.1007/BF01206955}{doi:10.1007/BF01206955}.
 
 \bibitem{Ponge}
 R.~Ponge,
-\emph{A new proof of the local regularity of the eta invariant of
-a Dirac operator},
+\emph{A New Proof of the Local Regularity of the Eta Invariant of
+a Dirac Operator},
 J. Geom. Phys. \textbf{56} (2006), 1654--1665,
+\href{https://doi.org/10.1016/j.geomphys.2005.09.003}{doi:10.1016/j.geomphys.2005.09.003},
 \href{https://arxiv.org/abs/math/0411123}{arXiv:math/0411123}.
 
 \bibitem{DF}
 X.~Dai and D.~S.~Freed,
-\emph{Eta-Invariants and Determinant Lines},
-J. Math. Phys. \textbf{35} (1994), 5155--5194,
+\emph{$\eta$-Invariants and Determinant Lines},
+J. Math. Phys. \textbf{35} (1994), 5155--5194;
+Erratum, ibid. \textbf{42} (2001), 2343--2344,
+\href{https://doi.org/10.1063/1.530747}{doi:10.1063/1.530747},
 \href{https://arxiv.org/abs/hep-th/9405012}{arXiv:hep-th/9405012}.
 
 \bibitem{FM}
 D.~S.~Freed and G.~W.~Moore,
 \emph{Setting the Quantum Integrand of M-Theory},
 Commun. Math. Phys. \textbf{263} (2006), 89--132,
+\href{https://doi.org/10.1007/s00220-005-1482-7}{doi:10.1007/s00220-005-1482-7},
 \href{https://arxiv.org/abs/hep-th/0409135}{arXiv:hep-th/0409135}.
+
+\bibitem{APS}
+M.~F.~Atiyah, V.~K.~Patodi and I.~M.~Singer,
+\emph{Spectral Asymmetry and Riemannian Geometry.~I},
+Math. Proc. Cambridge Philos. Soc. \textbf{77} (1975), 43--69,
+\href{https://doi.org/10.1017/S0305004100049410}{doi:10.1017/S0305004100049410}.
+
+\bibitem{BGV}
+N.~Berline, E.~Getzler and M.~Vergne,
+\emph{Heat Kernels and Dirac Operators},
+Grundlehren Math. Wiss. \textbf{298}, Springer, Berlin, 1992.
+
+\bibitem{Gilkey}
+P.~B.~Gilkey,
+\emph{Invariance Theory, the Heat Equation, and the
+Atiyah--Singer Index Theorem}, 2nd ed.,
+Stud. Adv. Math., CRC Press, Boca Raton, FL, 1995.
+
+\bibitem{Simon}
+B.~Simon,
+\emph{Trace Ideals and Their Applications}, 2nd ed.,
+Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{RS}
+D.~B.~Ray and I.~M.~Singer,
+\emph{$R$-Torsion and the Laplacian on Riemannian Manifolds},
+Adv. Math. \textbf{7} (1971), 145--210,
+\href{https://doi.org/10.1016/0001-8708(71)90045-4}{doi:10.1016/0001-8708(71)90045-4}.
+
+\bibitem{CGT}
+J.~Cheeger, M.~Gromov and M.~Taylor,
+\emph{Finite Propagation Speed, Kernel Estimates for Functions of the
+Laplace Operator, and the Geometry of Complete Riemannian Manifolds},
+J. Differential Geom. \textbf{17} (1982), 15--53,
+\href{https://doi.org/10.4310/jdg/1214436699}{doi:10.4310/jdg/1214436699}.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 Theorem Prover and Programming Language},
+in \emph{Automated Deduction -- CADE~28},
+Lecture Notes in Comput. Sci. \textbf{12699}, Springer, Cham, 2021,
+pp.~625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{mathlib}
+The mathlib Community,
+\emph{The Lean Mathematical Library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+on Certified Programs and Proofs (CPP 2020)}, ACM, New York, 2020,
+pp.~367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 
 \end{thebibliography}
 \end{document}

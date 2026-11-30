@@ -3,10 +3,12 @@ import PVEta.Zeta
 /-!
 # Pinned statements
 
-This file restates, in unfolded form, the definitions and theorems quoted in
-`README.md` and in Appendix A of the manuscript. It contains no new mathematics.
-If a definition or a theorem statement changes, this file stops compiling, so the
-documentation cannot drift silently from the code.
+This file restates, in unfolded form, the main definitions and the principal
+theorems quoted in `README.md` and in Appendix A of the manuscript. It contains no
+new mathematics. If one of these definitions or theorem statements changes, this
+file stops compiling, so their documentation cannot drift silently from the code.
+Other declarations named in the README are checked by the build and the axiom
+audit but are not restated here.
 -/
 noncomputable section
 open MeasureTheory Filter Set

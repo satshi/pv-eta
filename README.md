@@ -23,7 +23,8 @@ to the expository manuscript *Finite Pauli–Villars Products and the Eta Invari
 It is not a claim of a new geometric eta-invariant theorem.
 
 **Scope:** the main theorem is proved in two forms: under four explicit
-summability and integrability hypotheses, and under the two analytic inputs
+hypotheses (nonzero eigenvalues and three summability and integrability
+conditions), and under the two analytic inputs
 those hypotheses come from, Weyl-type summability $\sum_k|\lambda_k|^{-s}<\infty$
 and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. From the same two inputs it
 proves Lemma 2.2 of the manuscript: the spectral eta series continues
@@ -35,8 +36,8 @@ full limit (3.5) of Theorem 3.1, including the modulus $\mathcal N$, and the
 corresponding Pfaffian limit of Theorem 4.1. It does **not** formalize the construction of a
 Dirac operator or the proofs that a Dirac operator satisfies these two inputs
 (Weyl's law and the Bismut–Freed theorem).
-In particular, do not describe this repository as a complete formalization of
-Witten's fermion partition-function construction.
+In particular, this repository is not a complete formalization of Witten's
+fermion partition-function construction.
 
 ## Repository layout
 
@@ -44,7 +45,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Zeta.lean` proves Proposition 3.4 (the zeta-regularized determinant); `Primed.lean` proves the modulus of Proposition 5.2 (massless products with the kernel omitted); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Zeta.lean` proves Proposition 3.4 (the zeta-regularized determinant); `Primed.lean` proves the modulus of Proposition 5.2 (massless products with the kernel omitted); `Statements.lean` pins the principal quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -55,9 +56,8 @@ Witten's fermion partition-function construction.
 
 Run commands below from the repository root. The Lean files remain at the root
 so Lake and the Lean editor extension recognize the project immediately.
-`paper/build/` and `.lake/` are created locally and excluded from Git and this
-source distribution. LaTeX intermediate files are also ignored; the supplied
-paper PDF is not ignored.
+`paper/build/` and `.lake/` are created locally and excluded from Git. LaTeX
+intermediate files are also ignored; the supplied paper PDF is not ignored.
 
 ## Build the paper
 
@@ -79,7 +79,6 @@ versioned copy when preparing a new revision:
 cp paper/build/pv_eta_invariant_en.pdf paper/pv_eta_invariant_en.pdf
 ```
 
-The manuscript's author field is currently empty; fill it in before publication.
 The manuscript presents the ordinary mathematical argument. Its Appendix A
 summarizes the narrower Lean verification boundary, which is documented in
 detail below.
@@ -179,7 +178,8 @@ the unnormalized product and its modulus are treated in
 
 ### Weyl and Bismut–Freed form
 
-The four conditions follow from two standard inputs. Suppose that $Q\ge1$ odd
+For nonzero eigenvalues, conditions 2–4 follow from two standard inputs.
+Suppose that $Q\ge1$ odd
 regulator moments vanish, $\sum_jc_jb_j^{2q+1}=0$ for $q<Q$, and that
 
 $$
@@ -275,7 +275,7 @@ $K(t)=\sum_ke^{-t\lambda_k^2}$:
 - `Regulator.tendsto_product`, `binomialRegulator_tendsto_product`: **Theorem 3.1,
   equation (3.5)**, $Z_M\to\mathcal N\,e^{-i\pi\eta/2}$ with
   $\mathcal N=\exp(-\tfrac12\int_0^\infty Q(t)\,dt/t)$. For the binomial regulator of
-  order $N=2n$ and an operator in dimension $2r+1<N$, the inputs are (W) with
+  even order $N$ and an operator in odd dimension $n<N$, the inputs are (W) with
   $0<s<N$, (BF), and the heat-trace expansion.
 
 The trace-class statement and Fredholm determinant (3.4) are not formalized.
@@ -366,9 +366,9 @@ $\beta=\int_0^1b(u)\,du/u+\int_1^\infty(b(u)-1)\,du/u$ with $b=B_1$.
 | Half-lift limit and its square | Proved algebraically/analytically | `Regulator.tendsto_halfPhase`, `unitPhase_half_sq` |
 | Explicit formulas of the manuscript: (3.7), the constant $2^N-1$ in (3.22), $\Gamma(-1/2)$ and $\Gamma(-3/2)$ in (3.31)–(3.32), evenness of the negative weights (Section 4), the zero-mode factor (5.7) | Proved | `orderFour_groupedFactor`, `binomialRegulator_bound`, `gamma_neg_half`, `gamma_neg_three_halves`, `choose_even_of_even_of_odd`, `zeroMode_factor`, `zeroMode_product_pos` |
 | Symmetric spectrum: $T=0$, $\eta_{\mathrm{heat}}=0$, and $\Theta_M=0$ at every mass (Section 6.2) | Proved, with no summability assumption | `heatTrace_eq_zero_of_symmetric`, `etaHeat_eq_zero_of_symmetric`, `Regulator.phaseLift_eq_zero_of_symmetric` |
-| $\sum_k 1/\lvert\lambda_k\rvert<\infty$ implies conditions 1–3 for every regulator | Proved | `spectralHypotheses_of_summable_inv` |
+| $\sum_k 1/\lvert\lambda_k\rvert<\infty$ implies conditions 2–3 for every regulator (nonzero eigenvalues assumed) | Proved | `spectralHypotheses_of_summable_inv` |
 | The four hypotheses are satisfiable, also with $\eta_{\mathrm{heat}}\ne0$ | Proved for $\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=0$, limit $1$) and $\lbrace1\rbrace\cup\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=1$, limit $e^{-i\pi/2}$) | `pairedSpectrum_hypotheses`, `shiftedSpectrum_hypotheses`, `etaHeat_shiftedSpectrum`, `orderFour_shiftedSpectrum_phase` |
-| Weyl-type summability $\sum_k\lvert\lambda_k\rvert^{-s}<\infty$ and $Q$ vanishing odd moments imply conditions 1–3, via $\lvert H_M(t)\rvert\le K_Mt^Q$ | Proved for $0<s<2Q+1$ | `Regulator.abs_kernel_le_pow`, `Regulator.absolute_integrable_of_weyl`, `summable_abs_mode_of_weyl` |
+| Weyl-type summability $\sum_k\lvert\lambda_k\rvert^{-s}<\infty$ and $Q$ vanishing odd moments imply conditions 2–3 for nonzero eigenvalues, via $\lvert H_M(t)\rvert\le K_Mt^Q$ | Proved for $0<s<2Q+1$ | `Regulator.abs_kernel_le_pow`, `Regulator.absolute_integrable_of_weyl`, `summable_abs_mode_of_weyl` |
 | Bismut–Freed-type bound $\lvert T(t)\rvert\le Ct^\alpha$ on $(0,1]$ implies condition 4 | Proved for $\alpha>-1/2$ | `eta_integrable_of_weyl_bf` |
 | Main theorem from these two inputs | Proved for every regulator with vanishing odd moments, every even-order binomial regulator, and `orderFour` | `Regulator.tendsto_normalized_product_of_weyl_bf`, `binomialRegulator_tendsto_of_weyl_bf`, `orderFour_tendsto_of_weyl_bf` |
 | Binomial moments $\sum_{j=0}^N(-1)^j\binom Nj j^k=0$ for $k<N$ | Proved for every $N$ | `altMoment_eq_zero`, `binomialRegulator_odd_moment` |
@@ -412,7 +412,7 @@ the usual route to the hypotheses is:
 - the Weyl estimate gives $\sum_k|\lambda_k|^{-s}<\infty$ for every $s>n$;
 - the Bismut–Freed estimate gives $T(t)=O(t^{1/2})$;
 - cancellation of the binomial moments turns these two bounds into conditions
-  1–4;
+  2–4; condition 1, $\lambda_k\ne0$, holds because the operator is invertible;
 - the Mellin representation identifies $\eta_{\mathrm{heat}}$ with $\eta_D(0)$.
 
 The third and fourth steps are formalized (see *Weyl and Bismut–Freed form* and
@@ -468,9 +468,11 @@ proofs. `PVEta/Audit.lean` audits every kernel-safe declaration in the `PVEta` n
 prints the axiom dependencies of the principal results. The audit collects the axioms of
 all these declarations in one traversal with a shared set of visited constants, which
 yields the union of their axiom sets, and fails if that union contains anything else.
-`PVEta/Statements.lean` restates, in unfolded form, the definitions, hypotheses,
-and principal theorems quoted in this README; if the code changes, that file
-stops compiling.
+`PVEta/Statements.lean` restates, in unfolded form, the main definitions, the
+hypotheses, and the principal theorems quoted in this README; if one of these
+statements changes, that file stops compiling. The other declarations named in
+this README are checked by the build and the axiom audit but are not restated
+there.
 The recorded dependencies are the standard Lean foundations:
 `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -490,7 +492,7 @@ This repository was written with AI assistance and checked by Lean. Kernel
 checking establishes the formal implications; mathematical review is still
 needed to assess their correspondence with the intended geometric statement.
 
-A suitably limited description is:
+In summary:
 
 > The spectral convergence arguments of the manuscript are formally verified in
 > Lean: the phase limit $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
@@ -503,20 +505,32 @@ A suitably limited description is:
 
 ## References
 
-- E. Witten, *Fermion Path Integrals and Topological Phases*,
-  [arXiv:1508.04715](https://arxiv.org/abs/1508.04715), especially §2.1.3.
-- E. Witten and K. Yonekura, *Anomaly Inflow and the η-Invariant*,
+The full bibliography, with publication details, is in the manuscript. The works
+most closely related to the formalization are:
+
+- E. Witten, *Fermion Path Integrals and Topological Phases*, Rev. Mod. Phys.
+  **88** (2016), 035001, [arXiv:1508.04715](https://arxiv.org/abs/1508.04715),
+  especially §2.1.3.
+- E. Witten and K. Yonekura, *Anomaly Inflow and the η-Invariant*, in *Memorial
+  Volume for Shoucheng Zhang*, World Scientific, 2021, pp. 283–352,
   [arXiv:1909.08775](https://arxiv.org/abs/1909.08775).
 - J.-M. Bismut and D. S. Freed, *The Analysis of Elliptic Families II: Dirac
   Operators, Eta Invariants, and the Holonomy Theorem*, Commun. Math. Phys.
-  **107** (1986), 103–163.
-- R. Ponge, *A new proof of the local regularity of the eta invariant of a Dirac
-  operator*,
+  **107** (1986), 103–163,
+  [doi:10.1007/BF01206955](https://doi.org/10.1007/BF01206955).
+- R. Ponge, *A New Proof of the Local Regularity of the Eta Invariant of a Dirac
+  Operator*, J. Geom. Phys. **56** (2006), 1654–1665,
   [arXiv:math/0411123](https://arxiv.org/abs/math/0411123).
-- X. Dai and D. S. Freed, *Eta-Invariants and Determinant Lines*,
+- X. Dai and D. S. Freed, *η-Invariants and Determinant Lines*, J. Math. Phys.
+  **35** (1994), 5155–5194,
   [arXiv:hep-th/9405012](https://arxiv.org/abs/hep-th/9405012).
-- D. S. Freed and G. W. Moore, *Setting the Quantum Integrand of M-theory*,
+- D. S. Freed and G. W. Moore, *Setting the Quantum Integrand of M-Theory*,
+  Commun. Math. Phys. **263** (2006), 89–132,
   [arXiv:hep-th/0409135](https://arxiv.org/abs/hep-th/0409135).
+- The mathlib Community, *The Lean Mathematical Library*, in *Proceedings of the
+  9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020)*, 367–381,
+  [doi:10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824).
 
 The Lean code is an explicit formalization of the stated conditional analytic
 results; these references are not claimed to contain this exact Lean theorem.
