@@ -950,6 +950,20 @@ product \eqref{eq:g-def} converges for every $M>0$, and the limit
 binomial regulator of even order $N$ and odd $n<N$, the inputs are the Weyl
 summability with $0<s<N$, the bound of Theorem~\ref{thm:BF}, and this heat expansion.
 
+Proposition~\ref{prop:zeta} is formalized under the same inputs, assuming in addition
+$|Q(t)|\le Ct^{\beta}$ on $(0,1]$ for some $\beta>0$ (the proof above has
+$\beta=1/2$); the integrability of $Q(t)/t$ then follows. The identity
+$\int_0^\infty t^{s-1}K(t)\dd t=\Gamma(s)\zeta_{D^2}(s)$ is proved for $\Re s$
+larger than half the Weyl exponent. The first line of \eqref{eq:zeta-Q}, divided
+by $\Gamma(s)$, is holomorphic on $\{\Re s>-\beta\}$ with the ray $[1/2,\infty)$
+removed and equals $\zeta_{D^2}$ for large $\Re s$; on the strip
+$-\beta<\Re s<1/2$, the first line equals the Mellin transform of $Q$, which is
+the second line. Any function holomorphic on this domain that agrees with
+$\zeta_{D^2}$ on a right half-plane has derivative $\int_0^\infty Q(t)\dd t/t$
+at $s=0$, by the identity theorem and $1/\Gamma(s)=s+O(s^2)$. Hence
+\eqref{eq:zeta-modulus} holds, and \eqref{eq:main-limit} holds with
+$(\det_\zeta D^2)^{1/2}$ in place of $\mathcal N(D)$.
+
 For Theorem~\ref{thm:pf}, the finite-dimensional identities are formalized on a
 complex inner product space with an antiunitary $J$, $J^2=-1$. The forms $\omega$ and
 $A_m$ of \eqref{eq:omega} are skew-symmetric, using \eqref{eq:omega-D}. With the
@@ -989,7 +1003,7 @@ Dirac operator; it serves only as a consistency and sign check.
 The following are \emph{not} formalized: the Weyl estimate
 \eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
 which supply the two inputs above; the heat expansion \eqref{eq:K-expansion};
-the trace-class statement \eqref{eq:fredholm}; Proposition~\ref{prop:zeta}; the
+the trace-class statement \eqref{eq:fredholm}; the
 convergence of the unnormalized product in Theorem~\ref{thm:negative}; the decomposition of the Hilbert space into
 eigenspaces of $D$ and the existence of orthonormal bases
 $e_1,Je_1,\dots$ in them; and the criteria of Section~\ref{sec:extensions}. The

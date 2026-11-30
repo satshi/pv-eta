@@ -1,4 +1,4 @@
-Axiom audit passed for 433 kernel-safe PVEta declarations.
+Axiom audit passed for 492 kernel-safe PVEta declarations.
 'PVEta.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.scalar_arctan_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -82,3 +82,14 @@ Axiom audit passed for 433 kernel-safe PVEta declarations.
 'PVEta.Regulator.tendsto_logModulus_primed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.binomialRegulator_tendsto_primed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.binomialRegulator_pfaffian_primed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.differentiableOn_zetaCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.mellin_heatK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.zetaCont_eq_zetaSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.zetaParts_eq_mellin_heatQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.gamma_mul_zetaCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.integrable_heatQ_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.hasDerivAt_zetaCont_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.deriv_zeta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.exists_zeta_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.modulus_eq_sqrt_det_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.binomialRegulator_tendsto_det_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

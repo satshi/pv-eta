@@ -44,7 +44,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Primed.lean` proves the modulus of Proposition 5.2 (massless products with the kernel omitted); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Zeta.lean` proves Proposition 3.4 (the zeta-regularized determinant); `Primed.lean` proves the modulus of Proposition 5.2 (massless products with the kernel omitted); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -278,8 +278,34 @@ $K(t)=\sum_ke^{-t\lambda_k^2}$:
   order $N=2n$ and an operator in dimension $2r+1<N$, the inputs are (W) with
   $0<s<N$, (BF), and the heat-trace expansion.
 
-The trace-class statement and Fredholm determinant (3.4), and the comparison with
-the zeta-regularized determinant (Proposition 3.4), are not formalized.
+The trace-class statement and Fredholm determinant (3.4) are not formalized.
+
+### The zeta-regularized determinant
+
+`Zeta.lean` follows Proposition 3.4. Let $\zeta_{D^2}(s)=\sum_k(\lambda_k^2)^{-s}$
+(`zetaSeries`) and $Q=K-S$ (`heatQ`), and assume $|Q(t)|\le Ct^\beta$ on $(0,1]$ for
+some $\beta>0$; the proof in the manuscript has $\beta=1/2$.
+
+- `mellin_heatK`: $\int_0^\infty t^{s-1}K(t)\,dt=\Gamma(s)\zeta_{D^2}(s)$ for
+  $\operatorname{Re}s>s_0/2$, where $\sum_k|\lambda_k|^{-s_0}<\infty$;
+- `zetaCont`, `differentiableOn_zetaCont`, `zetaCont_eq_zetaSeries`: the first line of
+  (3.34) divided by $\Gamma(s)$,
+  $\Gamma(s)^{-1}\bigl(\int_0^1t^{s-1}Q\,dt+\sum_{m\le r}a_m/(s-m-\tfrac12)
+  +\int_1^\infty t^{s-1}K\,dt\bigr)$, is holomorphic on $\operatorname{Re}s>-\beta$
+  off the ray $[\tfrac12,\infty)$ (`zetaDomain`) and equals $\zeta_{D^2}$ for large
+  $\operatorname{Re}s$;
+- `zetaParts_eq_mellin_heatQ`, `gamma_mul_zetaCont`: the second line of (3.34),
+  $\Gamma(s)\zeta_{D^2}(s)=\int_0^\infty t^{s-1}Q(t)\,dt$ on
+  $-\beta<\operatorname{Re}s<\tfrac12$;
+- `deriv_zeta_zero`: if $G$ is holomorphic on `zetaDomain β` and equals $\zeta_{D^2}$
+  on some right half-plane, then $G'(0)=\int_0^\infty Q(t)\,dt/t$. The proof uses the
+  identity theorem and $1/\Gamma(s)=s+O(s^2)$; `exists_zeta_continuation` shows that
+  such a $G$ exists;
+- `modulus_eq_sqrt_det_zeta`: **Proposition 3.4, equation (3.33)**,
+  $\mathcal N=(\det_\zeta D^2)^{1/2}$ with $\det_\zeta D^2=\exp(-\zeta_{D^2}'(0))$;
+- `binomialRegulator_tendsto_det_zeta`: Theorem 3.1 in this form,
+  $Z_M\to(\det_\zeta D^2)^{1/2}e^{-i\pi\eta/2}$. The integrability of $Q(t)/t$ is
+  derived from the bound on $Q$ (`integrable_heatQ_div`).
 
 ### Pfaffians
 
@@ -353,10 +379,11 @@ $\beta=\int_0^1b(u)\,du/u+\int_1^\infty(b(u)-1)\,du/u$ with $b=B_1$.
 | Frullani identity and $\log\lvert Z_M\rvert=-\tfrac12\int B_MK\,dt/t$, (3.25)–(3.26) | Proved; absolute convergence from (W) and vanishing even moments | `frullani`, `Regulator.hasSum_logModulus`, `Regulator.modulus_integrable_of_weyl` |
 | Vanishing heat moments (Lemma 3.3) | Proved for every odd $p$ below the number of vanishing moments | `integral_rpow_mul_one_add_sum_exp`, `Regulator.integral_heatB_rpow` |
 | Modulus limit $\lvert Z_M\rvert\to\mathcal N$ and full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$ (Theorem 3.1, (3.5), (3.30)) | Proved, given a heat-trace expansion with $Q(t)/t$ integrable | `Regulator.tendsto_logModulus`, `Regulator.tendsto_product`, `Regulator.tendsto_norm_product`, `binomialRegulator_tendsto_product` |
+| Zeta-regularized determinant (Proposition 3.4, (3.33)–(3.34)): continuation of $\zeta_{D^2}$, $\zeta_{D^2}'(0)=\int_0^\infty Q\,dt/t$, $\mathcal N=(\det_\zeta D^2)^{1/2}$ | Proved, given (W) and $\lvert Q(t)\rvert\le Ct^\beta$ on $(0,1]$ with $\beta>0$; any continuation agreeing with $\zeta_{D^2}$ on a right half-plane has the same derivative at $0$ | `mellin_heatK`, `zetaParts_eq_mellin_heatQ`, `deriv_zeta_zero`, `exists_zeta_continuation`, `modulus_eq_sqrt_det_zeta`, `binomialRegulator_tendsto_det_zeta` |
 | Pfaffian identities (4.2), (4.5), (4.6), $\mathrm{Pf}(\omega)=1$, eigenspace ratio $g_M(\lambda)^d$ | Proved on a complex inner product space | `Quaternionic.omega_swap`, `Quaternionic.formA_swap`, `Quaternionic.pfaffian_formA`, `Quaternionic.pfaffian_omega_quatList`, `Quaternionic.pfaffian_ratio_quatList` |
 | Pfaffian limit (Theorem 4.1, (4.3)–(4.4)) | Proved for a $J$-paired spectrum | `binomialRegulator_pfaffian` |
 | Massless products with the kernel omitted (Proposition 5.2): $M^{-h}\lvert Z'_M\rvert\to C_N(D)$, (5.9)–(5.12), and the primed Pfaffian | Proved, given the heat-trace expansion with $\widetilde Q(t)/t$ integrable | `Regulator.hasSum_logModulus_primed`, `Regulator.tendsto_integral_heatB_div`, `binomialRegulator_tendsto_primed`, `binomialRegulator_pfaffian_primed` |
-| Trace class and Fredholm determinant (3.4); zeta determinant (Proposition 3.4); convergence of the unnormalized negative-mass product (Theorem 5.1) | **Not formalized** | |
+| Trace class and Fredholm determinant (3.4); convergence of the unnormalized negative-mass product (Theorem 5.1) | **Not formalized** | |
 | Eigenspace decomposition and quaternionic bases for a Dirac operator; determinant lines, boundaries | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
@@ -468,7 +495,8 @@ A suitably limited description is:
 > The spectral convergence arguments of the manuscript are formally verified in
 > Lean: the phase limit $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
 > function, the negative-mass phase $\exp[-i\pi(\eta_D(0)+h)]$ with $h$ zero modes,
-> the full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$, and the Pfaffian limit for a
+> the full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$ with $\mathcal N=(\det_\zeta D^2)^{1/2}$,
+> and the Pfaffian limit for a
 > $J$-paired spectrum. They assume Weyl-type summability of the spectrum, a
 > Bismut–Freed-type small-time bound on the heat trace and, for the modulus, a
 > heat-trace expansion; these inputs are not formalized for Dirac operators.

@@ -11,8 +11,12 @@ Current verification date: 2026-11-30.
 - Command: every `PVEta` module was compiled from scratch with `lean -o`, in import
   order, against these dependencies, followed by
   `lean -DwarningAsError=true PVEta/Audit.lean`. These are the two steps of
-  `scripts/check.sh`, run without Lake.
-- Result: every module compiled, and the axiom audit passed for 433 kernel-safe
+  `scripts/check.sh`, run without Lake. Each command in this virtual machine is limited
+  to about three minutes, which the audit file now exceeds, so it was run as two parts
+  in parallel: the first part is the file up to the middle of its `#print axioms`
+  lines, including the global audit; the second part imports `PVEta` and contains the
+  remaining lines. `audit.txt` is the concatenated output, in the order of the file.
+- Result: every module compiled, and the axiom audit passed for 492 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
@@ -26,7 +30,9 @@ compiler IR helpers are excluded: they are not logical constants usable in safe 
 The principal theorems' axiom lists are also printed individually. Local theorem
 hypotheses are not axioms and remain visible in the source and README.
 
-The previous revision (430 declarations, before `binomialRegulator_pfaffian_primed` and
+The previous revision (433 declarations, before `Zeta.lean`) was checked in the same
+virtual machine, with the audit file run in one piece. The revision before it
+(430 declarations, before `binomialRegulator_pfaffian_primed` and
 the one-traversal audit) passed `bash scripts/check.sh` on the maintainer's macOS
 machine on the same date, with the per-declaration audit then in use. Earlier
 revisions also passed on a standard GitHub Actions runner on 2026-11-30 (workflow
@@ -148,3 +154,18 @@ collects axioms in one traversal, as described at the top of this file; the prin
 axiom lists are unchanged. No previously existing proof was changed. The manuscript's
 Appendix A and the README were updated and the PDF rebuilt. `build.txt`, `audit.txt`,
 and `SHA256SUMS` record the check described at the top of this file.
+
+## The zeta-regularized determinant (2026-11-30)
+
+`Zeta.lean` formalizes Proposition 3.4, assuming Weyl-type summability and a bound
+`|Q(t)| ≤ C t^β` on `(0, 1]` with `β > 0`: the Mellin identity
+`∫_0^∞ t^{s-1} K(t) dt = Γ(s) ζ_{D²}(s)`, the continuation of `ζ_{D²}` given by the first
+line of (3.34), holomorphic on `Re s > -β` off the ray `[1/2, ∞)`, the second line of
+(3.34) on the strip `-β < Re s < 1/2`, the derivative `ζ'_{D²}(0) = ∫_0^∞ Q(t) dt/t` for
+every holomorphic continuation that agrees with the series on a right half-plane, the
+identity `𝒩 = (det_ζ D²)^{1/2}` of (3.33), and the corresponding form of the limit of
+Theorem 3.1 for the binomial regulators. The file is imported from `PVEta.lean`;
+`Audit.lean` and `Statements.lean` cover its principal results. No previously existing
+proof was changed. The manuscript's Appendix A and the README were updated and the PDF
+rebuilt. `build.txt`, `audit.txt`, and `SHA256SUMS` record the check described at the
+top of this file.

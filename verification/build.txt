@@ -15,6 +15,7 @@
 == PVEta.Modulus
 == PVEta.Pfaffian
 == PVEta.Primed
+== PVEta.Zeta
 == PVEta.Statements
 == PVEta
 ALL BUILT

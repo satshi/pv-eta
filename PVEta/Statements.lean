@@ -1,4 +1,4 @@
-import PVEta.Primed
+import PVEta.Zeta
 
 /-!
 # Pinned statements
@@ -401,4 +401,77 @@ example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ)
           ((2 * d : ℕ) / 2) * (binomialRegulator (2 * n) (by omega)).betaConst)))) :=
   binomialRegulator_pfaffian_primed n r hrn ev h0 s hs hsn hW C α hα hBF coef d hQ
 
+/-! ## The zeta-regularized determinant (Proposition 3.4) -/
+
+example (ev : ℕ → ℝ) (s : ℂ) : zetaSeries ev s = ∑' k, (((ev k ^ 2 : ℝ)) : ℂ) ^ (-s) := rfl
+
+example (ev : ℕ → ℝ) (coef : ℕ → ℝ) (r : ℕ) (t : ℝ) :
+    heatQ ev coef r t = heatK ev t - heatS coef r t := rfl
+
+example (β : ℝ) : zetaDomain β = {s : ℂ | -β < s.re ∧ (s.im ≠ 0 ∨ s.re < 1 / 2)} := rfl
+
+example (ev : ℕ → ℝ) (coef : ℕ → ℝ) (r : ℕ) (s : ℂ) :
+    zetaCont ev coef r s = (Complex.Gamma s)⁻¹ *
+      (mellin (fun t => (((Ioc (0 : ℝ) 1).indicator (heatQ ev coef r) t : ℝ) : ℂ)) s +
+        ∑ m ∈ Finset.range (r + 1), (coef m : ℂ) / (s - ((m : ℂ) + 1 / 2)) +
+        mellin (fun t => (((Ioi (1 : ℝ)).indicator (heatK ev) t : ℝ) : ℂ)) s) := rfl
+
+/-- `∫_0^∞ t^{s-1} K(t) dt = Γ(s) ζ_{D²}(s)` for `Re s > s₀/2`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s0 : ℝ) (hs0 : 0 < s0)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹) (s : ℂ) (hs : s0 / 2 < s.re) :
+    mellin (fun t => (heatK ev t : ℂ)) s = Complex.Gamma s * zetaSeries ev s :=
+  mellin_heatK ev h0 s0 hs0 hW s hs
+
+/-- The continuation exists and `ζ'_{D²}(0) = ∫_0^∞ Q(t) dt/t`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s0 : ℝ) (hs0 : 0 < s0)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹) (coef : ℕ → ℝ) (r : ℕ) (C β : ℝ) (hβ : 0 < β)
+    (hQ : ∀ t, 0 < t → t ≤ 1 → |heatQ ev coef r t| ≤ C * t ^ β) :
+    ∃ G : ℂ → ℂ, DifferentiableOn ℂ G (zetaDomain β) ∧
+      (∀ z, max (s0 / 2) ((r : ℝ) + 1) < z.re → G z = zetaSeries ev z) ∧
+      deriv G 0 = ((∫ t in Ioi 0, t⁻¹ * heatQ ev coef r t : ℝ) : ℂ) :=
+  exists_zeta_continuation ev h0 s0 hs0 hW coef r C β hβ hQ
+
+/-- Equation (3.34): `Γ(s) ζ_{D²}(s) = ∫_0^∞ t^{s-1} Q(t) dt` on `-β < Re s < 1/2`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s0 : ℝ) (hs0 : 0 < s0)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹) (coef : ℕ → ℝ) (r : ℕ) (C β : ℝ) (hβ : 0 < β)
+    (hQ : ∀ t, 0 < t → t ≤ 1 → |heatQ ev coef r t| ≤ C * t ^ β)
+    (s : ℂ) (hs1 : -β < s.re) (hs2 : s.re < 1 / 2) (hΓ : ∀ m : ℕ, s ≠ -m) :
+    Complex.Gamma s * zetaCont ev coef r s = mellin (fun t => (heatQ ev coef r t : ℂ)) s :=
+  gamma_mul_zetaCont ev h0 s0 hs0 hW coef r C β hβ hQ s hs1 hs2 hΓ
+
+/-- Any holomorphic continuation `G` of `ζ_{D²}` has `G'(0) = ∫_0^∞ Q(t) dt/t`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s0 : ℝ) (hs0 : 0 < s0)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹) (coef : ℕ → ℝ) (r : ℕ) (C β : ℝ) (hβ : 0 < β)
+    (hQ : ∀ t, 0 < t → t ≤ 1 → |heatQ ev coef r t| ≤ C * t ^ β)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G (zetaDomain β)) (c : ℝ)
+    (hGζ : ∀ z ∈ zetaDomain β, c < z.re → G z = zetaSeries ev z) :
+    deriv G 0 = ((∫ t in Ioi 0, t⁻¹ * heatQ ev coef r t : ℝ) : ℂ) :=
+  deriv_zeta_zero ev h0 s0 hs0 hW coef r C β hβ hQ G hG c hGζ
+
+/-- Proposition 3.4, equation (3.33): `𝒩(D) = (det_ζ D²)^{1/2}`. -/
+example (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s0 : ℝ) (hs0 : 0 < s0)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹) (coef : ℕ → ℝ) (r : ℕ) (C β : ℝ) (hβ : 0 < β)
+    (hQ : ∀ t, 0 < t → t ≤ 1 → |heatQ ev coef r t| ≤ C * t ^ β)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G (zetaDomain β)) (c : ℝ)
+    (hGζ : ∀ z ∈ zetaDomain β, c < z.re → G z = zetaSeries ev z) :
+    Real.exp (-(1 / 2) * ∫ t in Ioi 0, t⁻¹ * heatQ ev coef r t) =
+      Real.sqrt (Real.exp (-(deriv G 0).re)) :=
+  modulus_eq_sqrt_det_zeta ev h0 s0 hs0 hW coef r C β hβ hQ G hG c hGζ
+
+/-- Theorem 3.1 with Proposition 3.4: `Z_M → (det_ζ D²)^{1/2} exp(-iπη/2)`. -/
+example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s : ℝ) (hs : 0 < s)
+    (hsn : s < 2 * (n : ℝ)) (hW : Summable fun k => (|ev k| ^ s)⁻¹) (C α : ℝ)
+    (hα : -(1 / 2) < α) (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (coef : ℕ → ℝ) (C' β : ℝ) (hβ : 0 < β)
+    (hQ : ∀ t, 0 < t → t ≤ 1 → |heatQ ev coef r t| ≤ C' * t ^ β)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G (zetaDomain β)) (c : ℝ)
+    (hGζ : ∀ z ∈ zetaDomain β, c < z.re → G z = zetaSeries ev z) :
+    Tendsto (fun M : ℝ => ∏' k, groupedFactor (binomialRegulator (2 * n) (by omega))
+        (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)) atTop
+      (𝓝 (((Real.sqrt (Real.exp (-(deriv G 0).re)) : ℝ) : ℂ) *
+        unitPhase (-(Real.pi / 2) * etaHeat ev))) :=
+  binomialRegulator_tendsto_det_zeta n r hrn ev h0 s hs hsn hW C α hα hBF coef C' β hβ hQ
+    G hG c hGζ
+
 end PVEta
+

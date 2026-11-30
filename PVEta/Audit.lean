@@ -116,3 +116,15 @@ run_cmd do
 #print axioms PVEta.Regulator.tendsto_logModulus_primed
 #print axioms PVEta.binomialRegulator_tendsto_primed
 #print axioms PVEta.binomialRegulator_pfaffian_primed
+-- The zeta-regularized determinant, Proposition 3.4 (Zeta.lean)
+#print axioms PVEta.differentiableOn_zetaCont
+#print axioms PVEta.mellin_heatK
+#print axioms PVEta.zetaCont_eq_zetaSeries
+#print axioms PVEta.zetaParts_eq_mellin_heatQ
+#print axioms PVEta.gamma_mul_zetaCont
+#print axioms PVEta.integrable_heatQ_div
+#print axioms PVEta.hasDerivAt_zetaCont_zero
+#print axioms PVEta.deriv_zeta_zero
+#print axioms PVEta.exists_zeta_continuation
+#print axioms PVEta.modulus_eq_sqrt_det_zeta
+#print axioms PVEta.binomialRegulator_tendsto_det_zeta
