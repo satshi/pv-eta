@@ -1,5 +1,5 @@
 Build completed successfully.
-Axiom audit passed for 112 kernel-safe PVEta declarations.
+Axiom audit passed for 176 kernel-safe PVEta declarations.
 'PVEta.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.scalar_arctan_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,3 +13,19 @@ Axiom audit passed for 112 kernel-safe PVEta declarations.
 'PVEta.Regulator.tendsto_normalized_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.Regulator.tendsto_halfPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.unitPhase_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.orderFour_groupedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.binomialRegulator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.gamma_neg_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.gamma_neg_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.choose_even_of_even_of_odd' depends on axioms: [propext, Quot.sound]
+'PVEta.zeroMode_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.zeroMode_product_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.heatTrace_eq_zero_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.etaHeat_eq_zero_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.Regulator.phaseLift_eq_zero_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.spectralHypotheses_of_summable_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.pairedSpectrum_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.shiftedSpectrum_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.etaHeat_shiftedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.orderFour_pairedSpectrum_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.orderFour_shiftedSpectrum_phase' depends on axioms: [propext, Classical.choice, Quot.sound]

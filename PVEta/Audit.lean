@@ -38,3 +38,21 @@ run_cmd do
 #print axioms PVEta.Regulator.tendsto_normalized_product
 #print axioms PVEta.Regulator.tendsto_halfPhase
 #print axioms PVEta.unitPhase_half_sq
+-- Checks of explicit formulas in the manuscript (PaperChecks.lean, Symmetric.lean)
+#print axioms PVEta.orderFour_groupedFactor
+#print axioms PVEta.binomialRegulator_bound
+#print axioms PVEta.gamma_neg_half
+#print axioms PVEta.gamma_neg_three_halves
+#print axioms PVEta.choose_even_of_even_of_odd
+#print axioms PVEta.zeroMode_factor
+#print axioms PVEta.zeroMode_product_pos
+#print axioms PVEta.heatTrace_eq_zero_of_symmetric
+#print axioms PVEta.etaHeat_eq_zero_of_symmetric
+#print axioms PVEta.Regulator.phaseLift_eq_zero_of_symmetric
+-- Satisfiability of the hypotheses (NonVacuity.lean)
+#print axioms PVEta.spectralHypotheses_of_summable_inv
+#print axioms PVEta.pairedSpectrum_hypotheses
+#print axioms PVEta.shiftedSpectrum_hypotheses
+#print axioms PVEta.etaHeat_shiftedSpectrum
+#print axioms PVEta.orderFour_pairedSpectrum_phase
+#print axioms PVEta.orderFour_shiftedSpectrum_phase

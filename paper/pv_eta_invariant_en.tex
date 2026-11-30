@@ -896,12 +896,27 @@ grouped factors $g_M(\lambda_k)/|g_M(\lambda_k)|$ to
 $\exp(-\ii\pi\eta_{\mathrm{heat}}/2)$. The moment identities are
 formalized for $N=4$ only.
 
+Several explicit formulas of the manuscript are checked separately: the
+rational form \eqref{eq:3d-product}, the constant $2^N-1$ in
+\eqref{eq:H-majorant}, the values $\Gamma(-1/2)=-2\sqrt\pi$ and
+$\Gamma(-3/2)=4\sqrt\pi/3$ in \eqref{eq:3d-moment1} and
+\eqref{eq:3d-moment3}, the evenness of the negative coefficients used in
+Section~\ref{sec:pf}, the sign of the zero-mode factor
+\eqref{eq:zero-factor}, and the vanishing of $T(t)$, $\eta_{\mathrm{heat}}$
+and $\Theta_M$ for a spectrum symmetric under $\lambda\mapsto-\lambda$.
+The hypotheses are also shown to be consistent. If
+$\sum_k|\lambda_k|^{-1}<\infty$, the first two hold for every regulator;
+for the spectrum $\{1\}\cup\{\pm2^{m+1}:m\ge0\}$ all three hold,
+$\eta_{\mathrm{heat}}=1$, and the normalized product tends to
+$e^{-\ii\pi/2}$. This toy spectrum does not satisfy the Weyl estimate of a
+Dirac operator; it serves only as a consistency and sign check.
+
 The following are \emph{not} formalized: the Weyl estimate and
 Theorem~\ref{thm:BF}, which supply the hypotheses above for a
 geometric Dirac operator; Lemma~\ref{lem:eta}; the modulus results of
 Section~\ref{sec:main}; the Pfaffian construction of
 Section~\ref{sec:pf}; and the negative-mass and zero-mode results of
-Section~\ref{sec:mass}. The only global axioms used are the standard
+Section~\ref{sec:mass} apart from the algebraic identity \eqref{eq:zero-factor}. The only global axioms used are the standard
 foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).
 

@@ -1,12 +1,16 @@
 # Local verification record
 
-Verification date: 2026-10-08.
+Current verification date: 2026-11-30.
 
-- Lean: 4.19.0, official Linux x86-64 release, commit `6caaee842e94`.
-- mathlib: `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
-- Project build: `lake build PVEta`.
-- Logical dependency audit: `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Reproduction entry point: `./scripts/check.sh`.
+- Lean: 4.19.0, official release installed with elan, on the maintainer's macOS machine.
+- mathlib: `c44e0c8ee63ca166450922a373c7409c5d26b00b`, compiled locally from this
+  pinned source (the prebuilt mathlib cache was not used).
+- Command: `bash scripts/check.sh`, that is, `lake build` followed by
+  `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
+- Result: the build succeeded and the axiom audit passed for 176 kernel-safe
+  `PVEta` declarations. Every printed principal result depends only on
+  `propext`, `Classical.choice`, and `Quot.sound`;
+  `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
 
 `build.txt` and `audit.txt` contain the successful local command output. The
 axiom audit examines every kernel-safe declaration under `PVEta`, including
@@ -18,6 +22,15 @@ axioms and remain visible in the source and README.
 This is a local Lean check, not a recorded GitHub Actions run or an independent
 second-kernel verification. The supplied workflow reproduces the ordinary Lean
 build and the same dependency audit on a standard GitHub runner.
+
+## Earlier verification of 2026-10-08
+
+The original formalization (before `Symmetric.lean`, `PaperChecks.lean`,
+`NonVacuity.lean`, and `Statements.lean` were added) was checked with the
+official Lean 4.19.0 Linux x86-64 release, commit `6caaee842e94`, the same
+mathlib commit, `lake build PVEta`, and the same audit command. The audit then
+covered 112 declarations. The compatibility measure described next applied to
+that run only.
 
 ## Authoring-runtime compatibility
 
@@ -42,13 +55,21 @@ verification script are unchanged from the checked version recorded above.
 `SHA256SUMS` records the files in this combined distribution. The bundled paper
 source and PDF were copied unchanged from the existing manuscript artifacts.
 
-## Packaging revision of 2026-11-30
+## Revision of 2026-11-30
 
 `.gitignore` now excludes `.lake/`, `paper/build/`, and OS files, and the
 previously listed but missing `.gitattributes` and
-`.github/workflows/lean.yml` were added. The manuscript was revised
-(notation and an appendix on the Lean scope) and its PDF rebuilt. The README
-was updated. The Lean source files, toolchain, dependency manifest, and
-`scripts/check.sh` are unchanged from the checked version recorded above, so
-`build.txt` and `audit.txt` still apply. The workflow has not yet been run on
-GitHub. `SHA256SUMS` was regenerated for this revision.
+`.github/workflows/lean.yml` were added.
+
+Four Lean files were added and imported from `PVEta.lean`: `Symmetric.lean` and
+`PaperChecks.lean` (checks of explicit formulas in the manuscript),
+`NonVacuity.lean` (satisfiability of the hypotheses, including an example with
+`η_heat = 1`), and `Statements.lean` (the README statements, pinned against the
+code). `Audit.lean` prints the axioms of the new principal results. The
+previously existing Lean files, the toolchain, the dependency manifest, and
+`scripts/check.sh` are unchanged.
+
+The manuscript was revised (notation, and Appendix A on the scope of the Lean
+formalization) and its PDF rebuilt; the README was updated accordingly.
+`build.txt` and `audit.txt` are the output of the 2026-11-30 check above, and
+`SHA256SUMS` was regenerated. The GitHub workflow has not yet been run.

@@ -1,3 +1,6 @@
-✔ [2421/2423] Built PVEta.Product
-✔ [2422/2423] Built PVEta
+✔ [2422/2427] Built PVEta.Symmetric
+✔ [2423/2427] Built PVEta.Statements
+✔ [2424/2427] Built PVEta.NonVacuity
+✔ [2425/2427] Built PVEta.PaperChecks
+✔ [2426/2427] Built PVEta
 Build completed successfully.

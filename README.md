@@ -29,7 +29,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, main theorems, and axiom audit |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -175,10 +175,14 @@ of the *unnormalized* determinant or its modulus.
 | Binomial weights sum to zero, including the physical weight | Proved for every positive regulator order | `coefficient_sum` |
 | First three nonconstant moments for the order-four regulator | Proved | `orderFour_moments` |
 | Half-lift limit and its square | Proved algebraically/analytically | `Regulator.tendsto_halfPhase`, `unitPhase_half_sq` |
+| Explicit formulas of the manuscript: (3.7), the constant $2^N-1$ in (3.22), $\Gamma(-1/2)$ and $\Gamma(-3/2)$ in (3.31)–(3.32), evenness of the negative weights (Section 4), the zero-mode factor (5.7) | Proved | `orderFour_groupedFactor`, `binomialRegulator_bound`, `gamma_neg_half`, `gamma_neg_three_halves`, `choose_even_of_even_of_odd`, `zeroMode_factor`, `zeroMode_product_pos` |
+| Symmetric spectrum: $T=0$, $\eta_{\mathrm{heat}}=0$, and $\Theta_M=0$ at every mass (Section 6.2) | Proved, with no summability assumption | `heatTrace_eq_zero_of_symmetric`, `etaHeat_eq_zero_of_symmetric`, `Regulator.phaseLift_eq_zero_of_symmetric` |
+| $\sum_k 1/\lvert\lambda_k\rvert<\infty$ implies conditions 1–3 for every regulator | Proved | `spectralHypotheses_of_summable_inv` |
+| The four hypotheses are satisfiable, also with $\eta_{\mathrm{heat}}\ne0$ | Proved for $\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=0$, limit $1$) and $\lbrace1\rbrace\cup\lbrace\pm2^{m+1}\rbrace$ ($\eta_{\mathrm{heat}}=1$, limit $e^{-i\pi/2}$) | `pairedSpectrum_hypotheses`, `shiftedSpectrum_hypotheses`, `etaHeat_shiftedSpectrum`, `orderFour_shiftedSpectrum_phase` |
 | Weyl estimates imply conditions 2–3 | **Not formalized** | External spectral analysis |
 | Bismut–Freed estimate implies condition 4 | **Not formalized** | External geometric analysis |
 | Heat eta equals analytically continued spectral eta at zero | **Not formalized** | External Mellin-transform argument |
-| Pfaffians, determinant lines, boundaries, and zero-mode factors | **Not formalized** | External geometry |
+| Pfaffians, determinant lines, boundaries, and the zero-mode analysis beyond the algebraic factor (5.7) | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
 
@@ -190,6 +194,13 @@ $$
 Thus the theorem does more than apply dominated convergence to a limit supplied
 as an axiom. Conversely, the explicit input assumptions still require proof for
 any intended Dirac operator.
+
+The two spectra in `NonVacuity.lean` are toy examples. The condition
+$\sum_k1/|\lambda_k|<\infty$ fails for a Dirac operator in any dimension
+$n\ge1$, so they do not replace the Weyl and Bismut–Freed input. Their role is
+to show that the hypotheses are consistent, including with $\eta_{\mathrm{heat}}\ne0$,
+and to fix the sign convention on a case computable by hand: a single unpaired
+eigenvalue $+1$ gives the limit $e^{-i\pi/2}$.
 
 ## Relation to the geometric paper
 
@@ -212,8 +223,8 @@ The constructor only checks the normalization of the weights. The geometric
 application additionally chooses even $N>\dim Y$ and establishes the spectral
 hypotheses.
 
-`orderFour` gives the weights $(-4,6,-4,1)$ and scales $(1,2,3,4)$. Its grouped
-factor is algebraically the familiar expression
+`orderFour` gives the weights $(-4,6,-4,1)$ and scales $(1,2,3,4)$. For $x\ne0$
+its grouped factor equals the familiar expression (`orderFour_groupedFactor`)
 
 $$
 \frac{x(x+2iM)^6(x+4iM)}{(x+iM)^4(x+3iM)^4}.
@@ -246,6 +257,9 @@ function, its zero-mode factors, or the negative-mass formula.
 The project contains no `sorry`, `admit`, custom `axiom`, or `native_decide`
 proofs. `PVEta/Audit.lean` audits every kernel-safe declaration in the `PVEta` namespace and
 prints the axiom dependencies of the principal results.
+`PVEta/Statements.lean` restates, in unfolded form, the definitions, hypotheses,
+and principal theorems quoted in this README; if the code changes, that file
+stops compiling.
 The recorded dependencies are the standard Lean foundations:
 `propext`, `Classical.choice`, and `Quot.sound`.
 
