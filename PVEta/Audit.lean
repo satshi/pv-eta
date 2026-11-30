@@ -72,3 +72,14 @@ run_cmd do
 #print axioms PVEta.etaSeries_continuation
 #print axioms PVEta.eq_etaHeat_of_continuation
 #print axioms PVEta.binomialRegulator_tendsto_spectralEta
+-- Negative physical mass and zero modes, Theorem 5.1 (NegativeMass.lean)
+#print axioms PVEta.negMass_angle
+#print axioms PVEta.normalize_negMassFactor
+#print axioms PVEta.normalize_negMassFactor_zero
+#print axioms PVEta.shifted_moment
+#print axioms PVEta.negMassRegulator_odd_moment
+#print axioms PVEta.negMassRegulator_spectralHypotheses_of_weyl_bf
+#print axioms PVEta.negMass_tendsto_nonzero
+#print axioms PVEta.negMass_tendsto
+#print axioms PVEta.negMass_tendsto_halfPhase
+#print axioms PVEta.negMass_tendsto_spectralEta

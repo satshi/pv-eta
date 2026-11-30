@@ -25,7 +25,8 @@ those hypotheses come from, Weyl-type summability $\sum_k|\lambda_k|^{-s}<\infty
 and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. From the same two inputs it
 proves Lemma 2.2 of the manuscript: the spectral eta series continues
 holomorphically to $\operatorname{Re}s>-1-2\alpha$ and its value at $0$ is the heat
-expression $\eta_{\mathrm{heat}}$. It does **not** formalize the construction of a
+expression $\eta_{\mathrm{heat}}$. It also proves the phase part of Theorem 5.1:
+negative physical mass, with zero modes allowed. It does **not** formalize the construction of a
 Dirac operator or the proofs that a Dirac operator satisfies these two inputs
 (Weyl's law and the Bismut–Freed theorem).
 In particular, do not describe this repository as a complete formalization of
@@ -37,7 +38,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -215,6 +216,34 @@ inputs, with $\sum_k|\lambda_k|^{-s_0}<\infty$:
 the normalized PV product tends to $\exp(-i\pi\eta_D(0)/2)$, where $\eta_D(0)$ is
 the value at $0$ of any such continuation, and that value is real.
 
+### Negative physical mass and zero modes
+
+Theorem 5.1 of the manuscript uses masses $\mu_jM$ with $\mu_j=2j-1$, so the
+physical mass is $-M$, and the factor of an eigenvalue $x$ is
+`negMassFactor N M x` $=\prod_{j=0}^N(x+i\mu_jM)^{c_j}$, equation (5.1).
+Because $\arctan$ is odd, its normalized value for $x\ne0$ is
+$e^{2i\widetilde\Theta}$, where $\widetilde\Theta$ is the angle of an auxiliary
+regulator `negMassRegulator N` with positive scales $|\mu_j|$ and weights
+$c_j\operatorname{sgn}(\mu_j)/2$ (`normalize_negMassFactor`). These weights sum to
+$-1$, and the auxiliary kernel is $\widetilde H_M/2$ in the notation of (5.4), so the
+whole theory above applies to it. A zero eigenvalue contributes the phase $-1$
+(`normalize_negMassFactor_zero`, from (5.7)).
+
+- `negMass_tendsto`: with $h$ zero modes, the normalized product tends to
+  $\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$, equation (5.2);
+- `negMass_tendsto_halfPhase`: for $h=2d$, the product of $d$ zero-mode factors
+  and the half lift $e^{i\widetilde\Theta}$ tends to
+  $\exp[-i\pi(\eta_{\mathrm{heat}}+h)/2]$, the right-hand side of (5.3);
+- `shifted_moment`, `negMassRegulator_odd_moment`: $\sum_jc_j\mu_j^k=0$ for $k<N$,
+  so for $N=2r$ the auxiliary regulator has $r$ vanishing odd moments;
+- `negMass_tendsto_spectralEta`: under the Weyl and Bismut–Freed inputs with
+  $0<s_0<N+1$, the limit is $\exp[-i\pi(\eta_D(0)+h)]$ with $\eta_D(0)$ the
+  continued eta function at $0$.
+
+As for the massless theorem, only the phase is treated. The identification of
+the half lift with the Pfaffian ratio $W^{\mathrm{Maj}}_M$ requires the
+construction of Section 4, which is not formalized.
+
 ## What the proof actually checks
 
 | Component | Formal status | Main declarations |
@@ -240,7 +269,8 @@ the value at $0$ of any such continuation, and that value is real.
 | Weyl's law for a Dirac operator | **Not formalized** | External spectral analysis |
 | Bismut–Freed small-time estimate for a Dirac operator | **Not formalized** | External geometric analysis |
 | Heat eta equals analytically continued spectral eta at zero (Lemma 2.2), from the same two inputs | Proved; continuation to $\operatorname{Re}s>-1-2\alpha$, unique by the identity theorem | `etaMellin_eq_etaSeries`, `etaMellin_differentiableOn`, `etaMellin_zero`, `eq_etaHeat_of_continuation`, `binomialRegulator_tendsto_spectralEta` |
-| Pfaffians, determinant lines, boundaries, and the zero-mode analysis beyond the algebraic factor (5.7) | **Not formalized** | External geometry |
+| Negative physical mass with $h$ zero modes (Theorem 5.1, phase part): phase limit $\exp[-i\pi(\eta+h)]$, and the half lift with $h=2d$ | Proved, both from conditions 1–4 and from the Weyl and Bismut–Freed inputs | `normalize_negMassFactor`, `normalize_negMassFactor_zero`, `negMass_tendsto`, `negMass_tendsto_halfPhase`, `negMass_tendsto_spectralEta` |
+| Pfaffian construction (identification of a half lift with a Pfaffian ratio), determinant lines, boundaries, and the modulus of the massive product | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
 
@@ -308,9 +338,11 @@ compatible Pfaffian normalization. None of those geometric constructions is
 formalized here. A principal square root of the determinant is not substituted
 for a Pfaffian.
 
-Zero modes are excluded from the massless theorem. A primed spectrum may be
-used after removing them, but the code does not reconstruct the full partition
-function, its zero-mode factors, or the negative-mass formula.
+Zero modes are excluded from the massless theorem; a primed spectrum may be
+used after removing them. With negative physical mass, zero modes are included:
+each contributes the phase $-1$, and the phase limit is
+$\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$ (`negMass_tendsto`). The code does not
+reconstruct the full partition function or its modulus.
 
 ## Trust and verification
 
@@ -343,7 +375,8 @@ A suitably limited description is:
 
 > The spectral phase-convergence argument, including the identification of the
 > limit with $\exp(-i\pi\eta_D(0)/2)$ for the analytically continued eta
-> function, is formally verified in Lean, assuming Weyl-type summability of the
+> function and the negative-mass phase $\exp[-i\pi(\eta_D(0)+h)]$ with $h$ zero
+> modes, is formally verified in Lean, assuming Weyl-type summability of the
 > spectrum and a Bismut–Freed-type small-time bound on the heat trace.
 
 ## References

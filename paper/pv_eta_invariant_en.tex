@@ -871,7 +871,7 @@ distinction from the determinant-line constructions of \cite{DF,FM}.
 \appendix
 \section{Formal verification in Lean}\label{app:lean}
 
-The phase argument of Section~\ref{sec:main} has been formalized in
+The phase arguments of Sections~\ref{sec:main} and~\ref{sec:mass} have been formalized in
 Lean~4 with mathlib; the source is available at
 \url{https://github.com/satshi/pv-eta}. The formal statement is
 abstract: it takes a sequence $(\lambda_k)$ of nonzero real numbers,
@@ -920,6 +920,20 @@ half-plane takes the same value at $0$. The phase limit is therefore
 formally verified with $\eta_D(0)$ itself, defined as the value at $0$ of
 the continued eta function.
 
+The phase part of Theorem~\ref{thm:negative} is formalized as well. For
+$\lambda\ne0$, the normalized factor $\prod_j(\lambda+\ii\mu_jM)^{c_j}$ equals
+$\exp(2\ii\widetilde\Theta_M(\lambda))$, where $\widetilde\Theta_M$ is the arctangent
+sum of an auxiliary regulator with positive scales $|\mu_j|$ and weights
+$c_j\sgn(\mu_j)/2$. These weights sum to $-1$, and the auxiliary kernel is
+$\widetilde H_M/2$, so the results above apply to it. The identity
+$\sum_jc_j\mu_j^k=0$ for $k<N$ is proved, and for even $N$ the Weyl and
+Bismut--Freed inputs again imply the three hypotheses. Each zero mode
+contributes the phase $-1$ by \eqref{eq:zero-factor}. With $h$ zero modes the
+normalized product tends to $\exp[-\ii\pi(\eta_D(0)+h)]$, which is
+\eqref{eq:negative-phase}. For $h=2d$, the product of $d$ zero-mode factors and
+the half lift $\exp(\ii\widetilde\Theta_M)$ tends to
+$\exp[-\ii\pi(\eta_D(0)+h)/2]$, the right-hand side of \eqref{eq:negative-pf}.
+
 Several explicit formulas of the manuscript are checked separately: the
 rational form \eqref{eq:3d-product}, the constant $2^N-1$ in
 \eqref{eq:H-majorant}, the values $\Gamma(-1/2)=-2\sqrt\pi$ and
@@ -938,9 +952,10 @@ Dirac operator; it serves only as a consistency and sign check.
 The following are \emph{not} formalized: the Weyl estimate
 \eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
 which supply the two inputs above; the modulus results of
-Section~\ref{sec:main}; the Pfaffian construction of
-Section~\ref{sec:pf}; and the negative-mass and zero-mode results of
-Section~\ref{sec:mass} apart from the algebraic identity \eqref{eq:zero-factor}. The only global axioms used are the standard
+Section~\ref{sec:main} and the convergence of the unnormalized product in
+Theorem~\ref{thm:negative}; and the Pfaffian construction of
+Section~\ref{sec:pf}, which identifies a Pfaffian ratio with the corresponding
+half lift. The only global axioms used are the standard
 foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).
 

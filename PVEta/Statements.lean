@@ -1,4 +1,4 @@
-import PVEta.EtaFunction
+import PVEta.NegativeMass
 
 /-!
 # Pinned statements
@@ -158,5 +158,66 @@ example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
           (fun j => coefficient (2 * r) (j.val + 1)) M (ev k))) atTop
         (𝓝 (unitPhase (-(Real.pi / 2) * η))) :=
   binomialRegulator_tendsto_spectralEta r hr ev h0 s0 hs0 hsr hW C α hα hBF G hG hGs
+
+/-! ## Negative physical mass and zero modes (Theorem 5.1) -/
+
+/-- The PV factor (5.1) with masses `μ_j M`, `μ_j = 2j - 1`. -/
+example (N : ℕ) (M x : ℝ) :
+    negMassFactor N M x = ∏ j ∈ Finset.range (N + 1),
+      ((x : ℂ) + Complex.I * (((2 * (j : ℝ) - 1) * M : ℝ) : ℂ)) ^ coefficient N j := rfl
+
+/-- The auxiliary positive-scale regulator: weights `c_j sgn(μ_j)/2`, scales `|μ_j|`. -/
+example (N : ℕ) (hN : 0 < N) (j : Fin (N + 1)) :
+    (negMassRegulator N hN).weight j =
+      if j.val = 0 then -1 / 2 else (coefficient N j.val : ℝ) / 2 := rfl
+
+example (N : ℕ) (hN : 0 < N) (j : Fin (N + 1)) :
+    (negMassRegulator N hN).scale j = if j.val = 0 then 1 else 2 * (j.val : ℝ) - 1 := rfl
+
+/-- The normalized factor of a nonzero eigenvalue is `exp(2iθ)`. -/
+example (N : ℕ) (hN : 0 < N) (M x : ℝ) (hx : x ≠ 0) :
+    normalize (negMassFactor N M x) = unitPhase (2 * (negMassRegulator N hN).angle M x) :=
+  normalize_negMassFactor N hN M x hx
+
+/-- Equation (5.7): a zero eigenvalue contributes the phase `-1`. -/
+example (N : ℕ) (hN : 0 < N) (M : ℝ) (hM : M ≠ 0) :
+    normalize (negMassFactor N M 0) = -1 :=
+  normalize_negMassFactor_zero N hN M hM
+
+/-- Equation (5.2). -/
+example (N : ℕ) (hN : 0 < N) (ev : ℕ → ℝ)
+    (hs : SpectralHypotheses ev (negMassRegulator N hN).kernel) (h : ℕ) :
+    Tendsto (fun M : ℝ => normalize (negMassFactor N M 0) ^ h *
+        ∏' k, normalize (negMassFactor N M (ev k))) atTop
+      (𝓝 (unitPhase (-Real.pi * (etaHeat ev + h)))) :=
+  negMass_tendsto N hN ev hs h
+
+/-- Equation (5.3), with `h = 2d`. -/
+example (N : ℕ) (hN : 0 < N) (ev : ℕ → ℝ)
+    (hs : SpectralHypotheses ev (negMassRegulator N hN).kernel) (d : ℕ) :
+    Tendsto (fun M : ℝ => normalize (negMassFactor N M 0) ^ d *
+        unitPhase ((negMassRegulator N hN).phaseLift ev M)) atTop
+      (𝓝 (unitPhase (-(Real.pi / 2) * (etaHeat ev + 2 * d)))) :=
+  negMass_tendsto_halfPhase N hN ev hs d
+
+/-- The odd moments of the auxiliary regulator of order `2r` vanish below `2r`. -/
+example (r : ℕ) (hr : 0 < r) (q : ℕ) (hq : q < r) :
+    ∑ j, (negMassRegulator (2 * r) (by omega)).weight j *
+      (negMassRegulator (2 * r) (by omega)).scale j ^ (2 * q + 1) = 0 :=
+  negMassRegulator_odd_moment r hr q hq
+
+/-- Theorem 5.1, phase part, with (W), (BF) and the continued spectral eta function. -/
+example (r : ℕ) (hr : 0 < r) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0)
+    (s0 : ℝ) (hs0 : 0 < s0) (hsr : s0 < 2 * (r : ℝ) + 1)
+    (hW : Summable fun k => (|ev k| ^ s0)⁻¹)
+    (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (G : ℂ → ℂ) (hG : DifferentiableOn ℂ G {s : ℂ | -1 - 2 * α < s.re})
+    (hGs : ∀ s : ℂ, s0 < s.re → G s = etaSeries ev s) (h : ℕ) :
+    ∃ η : ℝ, G 0 = η ∧
+      Tendsto (fun M : ℝ => normalize (negMassFactor (2 * r) M 0) ^ h *
+          ∏' k, normalize (negMassFactor (2 * r) M (ev k))) atTop
+        (𝓝 (unitPhase (-Real.pi * (η + h)))) :=
+  negMass_tendsto_spectralEta r hr ev h0 s0 hs0 hsr hW C α hα hBF G hG hGs h
 
 end PVEta

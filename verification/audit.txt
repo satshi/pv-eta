@@ -1,5 +1,5 @@
 Build completed successfully.
-Axiom audit passed for 227 kernel-safe PVEta declarations.
+Axiom audit passed for 265 kernel-safe PVEta declarations.
 'PVEta.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.orderFour_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.scalar_arctan_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -43,3 +43,13 @@ Axiom audit passed for 227 kernel-safe PVEta declarations.
 'PVEta.etaSeries_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.eq_etaHeat_of_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PVEta.binomialRegulator_tendsto_spectralEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMass_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.normalize_negMassFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.normalize_negMassFactor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.shifted_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMassRegulator_odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMassRegulator_spectralHypotheses_of_weyl_bf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMass_tendsto_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMass_tendsto_halfPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PVEta.negMass_tendsto_spectralEta' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,7 +7,7 @@ Current verification date: 2026-11-30.
   pinned source (the prebuilt mathlib cache was not used).
 - Command: `bash scripts/check.sh`, that is, `lake build` followed by
   `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Result: the build succeeded and the axiom audit passed for 227 kernel-safe
+- Result: the build succeeded and the axiom audit passed for 265 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
@@ -97,3 +97,16 @@ half-plane takes this value at `0`. The file is imported from `PVEta.lean`;
 `Audit.lean` and `Statements.lean` cover its principal results. No previously
 existing proof was changed. `build.txt`, `audit.txt`, and `SHA256SUMS` record the
 check of this revision described at the top of this file.
+
+## Negative physical mass and zero modes (2026-11-30)
+
+`NegativeMass.lean` formalizes the phase part of Theorem 5.1 of the manuscript. The
+negative-mass factor (5.1) is reduced to an auxiliary positive-scale regulator with
+weights `c_j sgn(μ_j)/2`; the zero-mode factor (5.7) contributes the phase `-1`; the
+phase limit `exp(-iπ(η + h))` of (5.2) and the half-lift limit with `h = 2d`
+corresponding to (5.3) are proved, both from `SpectralHypotheses` and from the
+Weyl- and Bismut–Freed-type inputs with the continued eta function. The file is
+imported from `PVEta.lean`; `Audit.lean` and `Statements.lean` cover its principal
+results. No previously existing proof was changed. The manuscript's Appendix A and
+the README were updated and the PDF rebuilt. `build.txt`, `audit.txt`, and
+`SHA256SUMS` record the check of this revision described at the top of this file.
