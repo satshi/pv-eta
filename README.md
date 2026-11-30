@@ -44,7 +44,7 @@ Witten's fermion partition-function construction.
 | --- | --- |
 | `paper/pv_eta_invariant_en.tex` | Self-contained English manuscript, with its bibliography |
 | `paper/pv_eta_invariant_en.pdf` | Precompiled manuscript, intentionally tracked in Git |
-| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
+| `PVEta/` | Lean definitions, lemmas, and main theorems; `PaperChecks.lean` and `Symmetric.lean` check explicit formulas of the manuscript; `NonVacuity.lean` shows the hypotheses are satisfiable; `WeylBF.lean` and `BinomialMoments.lean` derive them from Weyl- and Bismut–Freed-type bounds; `EtaFunction.lean` proves Lemma 2.2, $\eta_D(0)=\eta_{\mathrm{heat}}$; `NegativeMass.lean` proves the phase part of Theorem 5.1 (negative mass and zero modes); `Modulus.lean` proves the modulus limit and the full limit of Theorem 3.1; `Pfaffian.lean` proves the Pfaffian identities and limit of Theorem 4.1; `Primed.lean` proves the modulus of Proposition 5.2 (massless products with the kernel omitted); `Statements.lean` pins the quoted statements; `Audit.lean` audits axioms |
 | `PVEta.lean` | Entry point importing the formalization |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean and dependency configuration |
 | `scripts/check.sh` | Lean build and axiom-dependency checks |
@@ -305,6 +305,25 @@ the zeta-regularized determinant (Proposition 3.4), are not formalized.
 Not formalized: the decomposition of the Hilbert space into eigenspaces of $D$, and
 the existence of an orthonormal basis $e_1,Je_1,\dots$ in each eigenspace.
 
+### Massless products with the kernel omitted
+
+`Primed.lean` follows Proposition 5.2. Here the eigenvalue sequence lists the nonzero
+spectrum and $h$ is the dimension of the kernel, so that $K(t)=h+\sum_ke^{-t\lambda_k^2}$.
+The phase limit (5.8) is the main theorem. For the modulus, `heatQprimed` is
+$\widetilde Q(t)=K(t)-h-S(t)+h\mathbf 1_{(0,1]}(t)$, and `Regulator.betaConst` is
+$\beta=\int_0^1b(u)\,du/u+\int_1^\infty(b(u)-1)\,du/u$ with $b=B_1$.
+
+- `Regulator.hasSum_logModulus_primed`: equation (5.10),
+  $\log|Z'_M|=-\tfrac12\int_0^\infty B_M\widetilde Q\,dt/t+\tfrac h2\int_0^1B_M\,dt/t$;
+- `Regulator.tendsto_integral_heatB_div`: equation (5.11),
+  $\int_0^1B_M(t)\,dt/t-2\log M\to\beta$;
+- `binomialRegulator_tendsto_primed`: equation (5.9),
+  $M^{-h}|Z'_M|\to C_N(D)=\exp(-\tfrac12\int_0^\infty\widetilde Q\,dt/t+\tfrac h2\beta)$,
+  equation (5.12), when $\widetilde Q(t)/t$ is integrable;
+- `binomialRegulator_pfaffian_primed`: for a $J$-paired nonzero spectrum and $h=2d$,
+  the primed Pfaffian has phase limit $e^{-i\pi\eta/4}$ and
+  $M^{-h/2}|P'_M|\to C_N(D)^{1/2}$.
+
 ## What the proof actually checks
 
 | Component | Formal status | Main declarations |
@@ -336,7 +355,8 @@ the existence of an orthonormal basis $e_1,Je_1,\dots$ in each eigenspace.
 | Modulus limit $\lvert Z_M\rvert\to\mathcal N$ and full limit $Z_M\to\mathcal N e^{-i\pi\eta/2}$ (Theorem 3.1, (3.5), (3.30)) | Proved, given a heat-trace expansion with $Q(t)/t$ integrable | `Regulator.tendsto_logModulus`, `Regulator.tendsto_product`, `Regulator.tendsto_norm_product`, `binomialRegulator_tendsto_product` |
 | Pfaffian identities (4.2), (4.5), (4.6), $\mathrm{Pf}(\omega)=1$, eigenspace ratio $g_M(\lambda)^d$ | Proved on a complex inner product space | `Quaternionic.omega_swap`, `Quaternionic.formA_swap`, `Quaternionic.pfaffian_formA`, `Quaternionic.pfaffian_omega_quatList`, `Quaternionic.pfaffian_ratio_quatList` |
 | Pfaffian limit (Theorem 4.1, (4.3)–(4.4)) | Proved for a $J$-paired spectrum | `binomialRegulator_pfaffian` |
-| Trace class and Fredholm determinant (3.4); zeta determinant (Proposition 3.4); modulus of primed and massive products (Proposition 5.2, Theorem 5.1) | **Not formalized** | |
+| Massless products with the kernel omitted (Proposition 5.2): $M^{-h}\lvert Z'_M\rvert\to C_N(D)$, (5.9)–(5.12), and the primed Pfaffian | Proved, given the heat-trace expansion with $\widetilde Q(t)/t$ integrable | `Regulator.hasSum_logModulus_primed`, `Regulator.tendsto_integral_heatB_div`, `binomialRegulator_tendsto_primed`, `binomialRegulator_pfaffian_primed` |
+| Trace class and Fredholm determinant (3.4); zeta determinant (Proposition 3.4); convergence of the unnormalized negative-mass product (Theorem 5.1) | **Not formalized** | |
 | Eigenspace decomposition and quaternionic bases for a Dirac operator; determinant lines, boundaries | **Not formalized** | External geometry |
 
 The limit of $H_M$ and its uniform bound are conclusions, not assumptions:
@@ -409,14 +429,18 @@ the determinant is not substituted for a Pfaffian.
 Zero modes are excluded from the massless theorem; a primed spectrum may be
 used after removing them. With negative physical mass, zero modes are included:
 each contributes the phase $-1$, and the phase limit is
-$\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$ (`negMass_tendsto`). The modulus of the primed
-and massive products (Proposition 5.2, Theorem 5.1) is not formalized.
+$\exp[-i\pi(\eta_{\mathrm{heat}}+h)]$ (`negMass_tendsto`). For the massless primed product,
+the modulus grows like $M^h$, and $M^{-h}|Z'_M|\to C_N(D)$ is proved in `Primed.lean`.
+The convergence of the unnormalized negative-mass product is not formalized; the
+manuscript does not assert a massive modulus limit.
 
 ## Trust and verification
 
 The project contains no `sorry`, `admit`, custom `axiom`, or `native_decide`
 proofs. `PVEta/Audit.lean` audits every kernel-safe declaration in the `PVEta` namespace and
-prints the axiom dependencies of the principal results.
+prints the axiom dependencies of the principal results. The audit collects the axioms of
+all these declarations in one traversal with a shared set of visited constants, which
+yields the union of their axiom sets, and fails if that union contains anything else.
 `PVEta/Statements.lean` restates, in unfolded form, the definitions, hypotheses,
 and principal theorems quoted in this README; if the code changes, that file
 stops compiling.
@@ -426,8 +450,8 @@ The recorded dependencies are the standard Lean foundations:
 `./scripts/check.sh` builds the library, checks the audit file with warnings
 regarded as errors, and verifies this allowed axiom list. It does not rely on
 searching source text alone to detect missing proofs. The recorded local build
-and audit output are in [`verification/`](verification/); `build.txt` keeps
-only the final lines of the build log.
+and audit output are in [`verification/`](verification/); `build.txt` lists
+the modules compiled in the recorded run.
 
 Axiom auditing does **not** audit the meaning of a theorem or remove its local
 hypotheses. Review `SpectralHypotheses` and the actual theorem signatures before

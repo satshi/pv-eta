@@ -1,4 +1,4 @@
-import PVEta.Pfaffian
+import PVEta.Primed
 
 /-!
 # Pinned statements
@@ -352,5 +352,53 @@ example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ)
           t⁻¹ * (heatK (pairSpectrum ev) t - heatS coef r t)) : ℝ) : ℂ) *
         unitPhase (-(Real.pi / 4) * etaHeat (pairSpectrum ev)))) :=
   binomialRegulator_pfaffian n r hrn ev h0 s hs hsn hW C α hα hBF coef hQ
+
+/-! ## Massless determinants with the kernel omitted (Proposition 5.2) -/
+
+/-- `Q̃(t) = K'(t) - S(t) + h 1_{(0,1]}(t)`, with `K'` over the nonzero eigenvalues. -/
+example (ev : ℕ → ℝ) (coef : ℕ → ℝ) (r h : ℕ) (t : ℝ) :
+    heatQprimed ev coef r h t =
+      heatK ev t - heatS coef r t + (Ioc (0 : ℝ) 1).indicator (fun _ => (h : ℝ)) t := rfl
+
+/-- `β = ∫_0^1 b(u) du/u + ∫_1^∞ (b(u) - 1) du/u`, equation (5.11). -/
+example (R : Regulator) :
+    R.betaConst = (∫ u in Ioc 0 1, R.heatB 1 u / u) + ∫ u in Ioi 1, (R.heatB 1 u - 1) / u :=
+  rfl
+
+/-- Equation (5.11). -/
+example (R : Regulator) :
+    Tendsto (fun M : ℝ => (∫ t in Ioc 0 1, R.heatB M t / t) - 2 * Real.log M) atTop
+      (𝓝 R.betaConst) :=
+  R.tendsto_integral_heatB_div
+
+/-- Proposition 5.2, equation (5.9): `M^{-h} |Z'_M| → C_N(D)`. -/
+example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ) (h0 : ∀ k, ev k ≠ 0) (s : ℝ) (hs : 0 < s)
+    (hsn : s < 2 * (n : ℝ)) (hW : Summable fun k => (|ev k| ^ s)⁻¹) (C α : ℝ)
+    (hα : -(1 / 2) < α) (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace ev t| ≤ C * t ^ α)
+    (coef : ℕ → ℝ) (h : ℕ)
+    (hQ : Integrable (fun t => t⁻¹ * heatQprimed ev coef r h t) heatMeasure) :
+    Tendsto (fun M : ℝ => (M ^ h)⁻¹ * ‖∏' k, groupedFactor (binomialRegulator (2 * n)
+        (by omega)) (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)‖) atTop
+      (𝓝 (Real.exp (-(1 / 2) * (∫ t in Ioi 0, t⁻¹ * heatQprimed ev coef r h t) +
+        (h / 2) * (binomialRegulator (2 * n) (by omega)).betaConst))) :=
+  binomialRegulator_tendsto_primed n r hrn ev h0 s hs hsn hW C α hα hBF coef h hQ
+
+/-- Proposition 5.2, Pfaffian part: phase `exp(-iπη/4)` and `M^{-h/2}|P'_M| → C_N^{1/2}`. -/
+example (n r : ℕ) (hrn : r < n) (ev : ℕ → ℝ)
+    (h0 : ∀ i, pairSpectrum ev i ≠ 0) (s : ℝ) (hs : 0 < s) (hsn : s < 2 * (n : ℝ))
+    (hW : Summable fun i => (|pairSpectrum ev i| ^ s)⁻¹) (C α : ℝ) (hα : -(1 / 2) < α)
+    (hBF : ∀ t, 0 < t → t ≤ 1 → |heatTrace (pairSpectrum ev) t| ≤ C * t ^ α)
+    (coef : ℕ → ℝ) (d : ℕ)
+    (hQ : Integrable (fun t => t⁻¹ * heatQprimed (pairSpectrum ev) coef r (2 * d) t)
+      heatMeasure) :
+    Tendsto (fun M : ℝ => ∏' k, normalize (groupedFactor (binomialRegulator (2 * n)
+        (by omega)) (fun j => coefficient (2 * n) (j.val + 1)) M (ev k))) atTop
+      (𝓝 (unitPhase (-(Real.pi / 4) * etaHeat (pairSpectrum ev)))) ∧
+    Tendsto (fun M : ℝ => (M ^ d)⁻¹ * ‖∏' k, groupedFactor (binomialRegulator (2 * n)
+        (by omega)) (fun j => coefficient (2 * n) (j.val + 1)) M (ev k)‖) atTop
+      (𝓝 (Real.sqrt (Real.exp
+        (-(1 / 2) * (∫ t in Ioi 0, t⁻¹ * heatQprimed (pairSpectrum ev) coef r (2 * d) t) +
+          ((2 * d : ℕ) / 2) * (binomialRegulator (2 * n) (by omega)).betaConst)))) :=
+  binomialRegulator_pfaffian_primed n r hrn ev h0 s hs hsn hW C α hα hBF coef d hQ
 
 end PVEta

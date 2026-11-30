@@ -1,5 +1,20 @@
-✔ [2464/2468] Built PVEta.Modulus
-✔ [2465/2468] Built PVEta.Pfaffian
-✔ [2466/2468] Built PVEta.Statements
-✔ [2467/2468] Built PVEta
-Build completed successfully.
+# Fresh compilation of every PVEta module, in import order, with Lean 4.19.0 (Linux)
+== PVEta.Basic
+== PVEta.Kernel
+== PVEta.Scalar
+== PVEta.Spectral
+== PVEta.Coefficients
+== PVEta.Product
+== PVEta.Symmetric
+== PVEta.PaperChecks
+== PVEta.NonVacuity
+== PVEta.WeylBF
+== PVEta.BinomialMoments
+== PVEta.EtaFunction
+== PVEta.NegativeMass
+== PVEta.Modulus
+== PVEta.Pfaffian
+== PVEta.Primed
+== PVEta.Statements
+== PVEta
+ALL BUILT

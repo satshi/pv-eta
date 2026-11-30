@@ -11,19 +11,19 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut checked := 0
   -- Lean 4.19 also stores unsafe compiler IR helpers in the environment.
   -- They are not logical declarations and cannot be used in safe proofs.
-  for (name, info) in env.constants.toList do
-    if (`PVEta).isPrefixOf name && !info.isUnsafe then
-      let axioms ← collectAxioms name
-      for ax in axioms do
-        unless allowed.contains ax do
-          throwError "{name} depends on disallowed axiom {ax}"
-      checked := checked + 1
-  if checked == 0 then
+  let names := env.constants.toList.filterMap fun (name, info) =>
+    if (`PVEta).isPrefixOf name && !info.isUnsafe then some name else none
+  if names.isEmpty then
     throwError "The audit did not find any PVEta declarations"
-  logInfo m!"Axiom audit passed for {checked} kernel-safe PVEta declarations."
+  -- One traversal with a shared visited set: every axiom reachable from some PVEta
+  -- declaration is collected, so this is the union of the per-declaration axiom sets.
+  let ((), st) := ((names.forM fun n => CollectAxioms.collect n).run env).run {}
+  for ax in st.axioms do
+    unless allowed.contains ax do
+      throwError "A PVEta declaration depends on the disallowed axiom {ax}"
+  logInfo m!"Axiom audit passed for {names.length} kernel-safe PVEta declarations."
 
 #print axioms PVEta.coefficient_sum
 #print axioms PVEta.orderFour_moments
@@ -109,3 +109,10 @@ run_cmd do
 #print axioms PVEta.Quaternionic.pfaffian_ratio_quatList
 #print axioms PVEta.etaHeat_pair
 #print axioms PVEta.binomialRegulator_pfaffian
+-- Massless determinants with the kernel omitted, Proposition 5.2 (Primed.lean)
+#print axioms PVEta.Regulator.integral_heatB_div
+#print axioms PVEta.Regulator.tendsto_integral_heatB_div
+#print axioms PVEta.Regulator.hasSum_logModulus_primed
+#print axioms PVEta.Regulator.tendsto_logModulus_primed
+#print axioms PVEta.binomialRegulator_tendsto_primed
+#print axioms PVEta.binomialRegulator_pfaffian_primed

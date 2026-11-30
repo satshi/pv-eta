@@ -2,27 +2,36 @@
 
 Current verification date: 2026-11-30.
 
-- Lean: 4.19.0, official release installed with elan, on the maintainer's macOS machine.
-- mathlib: `c44e0c8ee63ca166450922a373c7409c5d26b00b`, compiled locally from this
-  pinned source (the prebuilt mathlib cache was not used).
-- Command: `bash scripts/check.sh`, that is, `lake build` followed by
-  `lake env lean -DwarningAsError=true PVEta/Audit.lean`.
-- Result: the build succeeded and the axiom audit passed for 408 kernel-safe
+- Lean: 4.19.0, official Linux x86-64 release (commit `6caaee842e94`), run in a Linux
+  virtual machine on the maintainer's computer.
+- mathlib: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Its `.olean` files, and those of
+  the other pinned dependencies, were compiled from the pinned sources on the
+  maintainer's macOS machine with the same Lean version; the prebuilt mathlib cache was
+  not used.
+- Command: every `PVEta` module was compiled from scratch with `lean -o`, in import
+  order, against these dependencies, followed by
+  `lean -DwarningAsError=true PVEta/Audit.lean`. These are the two steps of
+  `scripts/check.sh`, run without Lake.
+- Result: every module compiled, and the axiom audit passed for 433 kernel-safe
   `PVEta` declarations. Every printed principal result depends only on
   `propext`, `Classical.choice`, and `Quot.sound`;
   `choose_even_of_even_of_odd` uses only `propext` and `Quot.sound`.
 
-`build.txt` and `audit.txt` contain the successful local command output. The
-axiom audit examines every kernel-safe declaration under `PVEta`, including
-auxiliary logical declarations. Lean's unsafe compiler IR helpers are excluded:
-they are not logical constants usable in safe proofs. The principal theorems'
-axiom lists are also printed individually. Local theorem hypotheses are not
-axioms and remain visible in the source and README.
+`build.txt` lists the compiled modules and `audit.txt` contains the audit output. The
+axiom audit examines every kernel-safe declaration under `PVEta`, including auxiliary
+logical declarations. It collects their axioms in one traversal with a shared set of
+visited constants, which yields the union of the per-declaration axiom sets, and it fails
+if that union contains anything other than the three standard axioms. Lean's unsafe
+compiler IR helpers are excluded: they are not logical constants usable in safe proofs.
+The principal theorems' axiom lists are also printed individually. Local theorem
+hypotheses are not axioms and remain visible in the source and README.
 
-This record is of a local Lean check. The same build and dependency audit
-also passed on a standard GitHub Actions runner on 2026-11-30 (workflow
-`Lean verification`; see the repository's Actions page, which keeps the logs).
-Neither run is an independent second-kernel verification.
+The previous revision (430 declarations, before `binomialRegulator_pfaffian_primed` and
+the one-traversal audit) passed `bash scripts/check.sh` on the maintainer's macOS
+machine on the same date, with the per-declaration audit then in use. Earlier
+revisions also passed on a standard GitHub Actions runner on 2026-11-30 (workflow
+`Lean verification`; see the repository's Actions page, which keeps the logs). None of
+these runs is an independent second-kernel verification.
 
 ## Earlier verification of 2026-10-08
 
@@ -127,3 +136,15 @@ cover their principal results. No previously existing proof was changed. The
 manuscript's Appendix A and the README were updated and the PDF rebuilt. `build.txt`,
 `audit.txt`, and `SHA256SUMS` record the check of this revision described at the top of
 this file.
+
+## Massless products with the kernel omitted (2026-11-30)
+
+`Primed.lean` formalizes Proposition 5.2: equation (5.10) for the primed product, the
+limit (5.11) of `∫_0^1 B_M dt/t - 2 log M`, the modulus limit (5.9) with the constant
+(5.12) for the binomial regulators, and, for a `J`-paired nonzero spectrum, the phase and
+modulus limits of the primed Pfaffian. The file is imported from `PVEta.lean`;
+`Audit.lean` and `Statements.lean` cover its principal results. `Audit.lean` now
+collects axioms in one traversal, as described at the top of this file; the printed
+axiom lists are unchanged. No previously existing proof was changed. The manuscript's
+Appendix A and the README were updated and the PDF rebuilt. `build.txt`, `audit.txt`,
+and `SHA256SUMS` record the check described at the top of this file.
