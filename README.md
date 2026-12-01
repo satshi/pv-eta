@@ -9,6 +9,8 @@ phase, the modulus, and the spectral part of the Pfaffian construction.
 - [Read the paper (PDF)](paper/pv_eta_invariant_en.pdf).
 - [Edit the paper (LaTeX)](paper/pv_eta_invariant_en.tex).
 - [Read the main formal theorem](PVEta/Product.lean).
+- The manuscript cites the tagged version [`v1.0`](https://github.com/satshi/pv-eta/tree/v1.0)
+  of this repository.
 
 The formal result relates a **normalized, eigenvalue-wise grouped
 Pauli–Villars product** to a heat-defined eta invariant.
