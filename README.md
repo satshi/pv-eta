@@ -30,7 +30,7 @@ conditions), and under the two analytic inputs
 those hypotheses come from, Weyl-type summability $\sum_k|\lambda_k|^{-s}<\infty$
 and a Bismut–Freed-type bound $|T(t)|\le Ct^\alpha$. From the same two inputs it
 proves Lemma 2.2 of the manuscript: the spectral eta series continues
-holomorphically to $\operatorname{Re}s>-1-2\alpha$ and its value at $0$ is the heat
+holomorphically to $\mathrm{Re}\,s>-1-2\alpha$ and its value at $0$ is the heat
 expression $\eta_{\mathrm{heat}}$. It also proves the phase part of Theorem 5.1:
 negative physical mass, with zero modes allowed. Given in addition a heat-trace
 expansion $K(t)=\sum_m a_mt^{-(m+1/2)}+Q(t)$ with $Q(t)/t$ integrable, it proves the
@@ -208,14 +208,14 @@ facts about Dirac operators are not formalized.
 ### The spectral eta function
 
 `etaSeries` is the spectral eta function
-$\eta(s)=\sum_k\lambda_k(\lambda_k^2)^{-(s+1)/2}=\sum_k\operatorname{sgn}(\lambda_k)|\lambda_k|^{-s}$
+$\eta(s)=\sum_k\lambda_k(\lambda_k^2)^{-(s+1)/2}=\sum_k\mathrm{sgn}(\lambda_k)|\lambda_k|^{-s}$
 (`etaSeries_term_ofReal`), and `etaMellin` is its Mellin representation
 $\Gamma(\tfrac{s+1}2)^{-1}\int_0^\infty t^{(s-1)/2}T(t)\,dt$. Under the same two
 inputs, with $\sum_k|\lambda_k|^{-s_0}<\infty$:
 
-- `etaMellin_eq_etaSeries`: the two agree for $\operatorname{Re}s>s_0$;
+- `etaMellin_eq_etaSeries`: the two agree for $\mathrm{Re}\,s>s_0$;
 - `etaMellin_differentiableOn`: `etaMellin` is holomorphic on
-  $\operatorname{Re}s>-1-2\alpha$, which is $\operatorname{Re}s>-2$ for $\alpha=1/2$;
+  $\mathrm{Re}\,s>-1-2\alpha$, which is $\mathrm{Re}\,s>-2$ for $\alpha=1/2$;
 - `etaMellin_zero`: its value at $0$ is $\eta_{\mathrm{heat}}$;
 - `eq_etaHeat_of_continuation`: by the identity theorem, **every** holomorphic
   continuation of the series to that half-plane takes the value
@@ -234,7 +234,7 @@ physical mass is $-M$, and the factor of an eigenvalue $x$ is
 Because $\arctan$ is odd, its normalized value for $x\ne0$ is
 $e^{2i\widetilde\Theta}$, where $\widetilde\Theta$ is the angle of an auxiliary
 regulator `negMassRegulator N` with positive scales $|\mu_j|$ and weights
-$c_j\operatorname{sgn}(\mu_j)/2$ (`normalize_negMassFactor`). These weights sum to
+$c_j\mathrm{sgn}(\mu_j)/2$ (`normalize_negMassFactor`). These weights sum to
 $-1$, and the auxiliary kernel is $\widetilde H_M/2$ in the notation of (5.4), so the
 whole theory above applies to it. A zero eigenvalue contributes the phase $-1$
 (`normalize_negMassFactor_zero`, from (5.7)).
@@ -290,16 +290,16 @@ The trace-class statement and Fredholm determinant (3.4) are not formalized.
 some $\beta>0$; the proof in the manuscript has $\beta=1/2$.
 
 - `mellin_heatK`: $\int_0^\infty t^{s-1}K(t)\,dt=\Gamma(s)\zeta_{D^2}(s)$ for
-  $\operatorname{Re}s>s_0/2$, where $\sum_k|\lambda_k|^{-s_0}<\infty$;
+  $\mathrm{Re}\,s>s_0/2$, where $\sum_k|\lambda_k|^{-s_0}<\infty$;
 - `zetaCont`, `differentiableOn_zetaCont`, `zetaCont_eq_zetaSeries`: the first line of
   (3.34) divided by $\Gamma(s)$,
   $\Gamma(s)^{-1}\bigl(\int_0^1t^{s-1}Q\,dt+\sum_{m\le r}a_m/(s-m-\tfrac12)
-  +\int_1^\infty t^{s-1}K\,dt\bigr)$, is holomorphic on $\operatorname{Re}s>-\beta$
+  +\int_1^\infty t^{s-1}K\,dt\bigr)$, is holomorphic on $\mathrm{Re}\,s>-\beta$
   off the ray $[\tfrac12,\infty)$ (`zetaDomain`) and equals $\zeta_{D^2}$ for large
-  $\operatorname{Re}s$;
+  $\mathrm{Re}\,s$;
 - `zetaParts_eq_mellin_heatQ`, `gamma_mul_zetaCont`: the second line of (3.34),
   $\Gamma(s)\zeta_{D^2}(s)=\int_0^\infty t^{s-1}Q(t)\,dt$ on
-  $-\beta<\operatorname{Re}s<\tfrac12$;
+  $-\beta<\mathrm{Re}\,s<\tfrac12$;
 - `deriv_zeta_zero`: if $G$ is holomorphic on `zetaDomain β` and equals $\zeta_{D^2}$
   on some right half-plane, then $G'(0)=\int_0^\infty Q(t)\,dt/t$. The proof uses the
   identity theorem and $1/\Gamma(s)=s+O(s^2)$; `exists_zeta_continuation` shows that
@@ -377,7 +377,7 @@ $\beta=\int_0^1b(u)\,du/u+\int_1^\infty(b(u)-1)\,du/u$ with $b=B_1$.
 | Binomial moments $\sum_{j=0}^N(-1)^j\binom Nj j^k=0$ for $k<N$ | Proved for every $N$ | `altMoment_eq_zero`, `binomialRegulator_odd_moment` |
 | Weyl's law for a Dirac operator | **Not formalized** | External spectral analysis |
 | Bismut–Freed small-time estimate for a Dirac operator | **Not formalized** | External geometric analysis |
-| Heat eta equals analytically continued spectral eta at zero (Lemma 2.2), from the same two inputs | Proved; continuation to $\operatorname{Re}s>-1-2\alpha$, unique by the identity theorem | `etaMellin_eq_etaSeries`, `etaMellin_differentiableOn`, `etaMellin_zero`, `eq_etaHeat_of_continuation`, `binomialRegulator_tendsto_spectralEta` |
+| Heat eta equals analytically continued spectral eta at zero (Lemma 2.2), from the same two inputs | Proved; continuation to $\mathrm{Re}\,s>-1-2\alpha$, unique by the identity theorem | `etaMellin_eq_etaSeries`, `etaMellin_differentiableOn`, `etaMellin_zero`, `eq_etaHeat_of_continuation`, `binomialRegulator_tendsto_spectralEta` |
 | Negative physical mass with $h$ zero modes (Theorem 5.1, phase part): phase limit $\exp[-i\pi(\eta+h)]$, and the half lift with $h=2d$ | Proved, both from conditions 1–4 and from the Weyl and Bismut–Freed inputs | `normalize_negMassFactor`, `normalize_negMassFactor_zero`, `negMass_tendsto`, `negMass_tendsto_halfPhase`, `negMass_tendsto_spectralEta` |
 | Frullani identity and $\log\lvert Z_M\rvert=-\tfrac12\int B_MK\,dt/t$, (3.25)–(3.26) | Proved; absolute convergence from (W) and vanishing even moments | `frullani`, `Regulator.hasSum_logModulus`, `Regulator.modulus_integrable_of_weyl` |
 | Vanishing heat moments (Lemma 3.3) | Proved for every odd $p$ below the number of vanishing moments | `integral_rpow_mul_one_add_sum_exp`, `Regulator.integral_heatB_rpow` |
