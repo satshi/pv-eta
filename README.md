@@ -53,6 +53,7 @@ fermion partition-function construction.
 | `.github/workflows/lean.yml` | GitHub Actions workflow for Lean verification |
 | `verification/` | Recorded verification output and source-file checksums |
 | `.gitignore`, `.gitattributes` | Generated-file exclusions and text-file settings |
+| `LICENSE`, `paper/LICENSE` | Apache License 2.0 for the code; CC BY 4.0 for the manuscript |
 
 Run commands below from the repository root. The Lean files remain at the root
 so Lake and the Lean editor extension recognize the project immediately.
@@ -534,3 +535,19 @@ most closely related to the formalization are:
 
 The Lean code is an explicit formalization of the stated conditional analytic
 results; these references are not claimed to contain this exact Lean theorem.
+
+## License
+
+Copyright © 2026 Satoshi Yamaguchi.
+
+- The manuscript in `paper/` (`pv_eta_invariant_en.tex` and
+  `pv_eta_invariant_en.pdf`) is licensed under the
+  [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/);
+  see [`paper/LICENSE`](paper/LICENSE).
+- Everything else in this repository, including the Lean code, scripts, and
+  documentation, is licensed under the
+  [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0);
+  see [`LICENSE`](LICENSE).
+
+mathlib and the other dependencies fetched by Lake are distributed under their
+own licenses.
