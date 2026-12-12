@@ -49,15 +49,16 @@
 \begin{abstract}
 We give an explicit spectral construction of Pauli--Villars regularization
 for geometric Dirac operators on closed odd-dimensional spin manifolds.
-A finite collection of regulator masses, with binomial multiplicities,
-defines an ordinary absolutely convergent product at every positive
-regulator scale. Using the Bismut--Freed local heat-kernel estimate, we
-prove that its phase converges to $\exp(-\ii\pi\eta_D(0)/2)$.
-For this particular scheme, the modulus also has a finite limit, equal to
-the positive square root of the zeta determinant of $D^2$ when $D$ is
-invertible. An antiunitary symmetry with square $-1$ gives a compatible
-Pfaffian construction and the phase $\exp(-\ii\pi\eta_D(0)/4)$.
-We also treat negative physical mass and zero modes, and isolate the
+For an invertible operator $D$, finitely many regulator masses with binomial
+multiplicities give an absolutely convergent, nonzero product at every
+positive regulator scale. Using the Bismut--Freed local heat-kernel
+estimate, we prove that its phase converges to $\exp(-\ii\pi\eta_D(0)/2)$.
+For this scheme, the modulus converges to the positive square root of
+the zeta determinant of $D^2$. An antiunitary symmetry $J$ with
+$J^2=-1$ and $JD=DJ$ gives a compatible Pfaffian construction with
+limiting phase $\exp(-\ii\pi\eta_D(0)/4)$. If $D$ has zero modes, both
+phase limits hold for the products over the nonzero spectrum.
+We also treat negative physical mass and isolate the
 analytic hypotheses needed beyond the odd-dimensional oriented setting.
 The purpose is to provide a direct convergence proof of the established
 eta-phase formula, with the regulator scheme and the Pfaffian branch
@@ -118,8 +119,9 @@ Section~\ref{sec:main} states and proves the determinant theorem.
 Section~\ref{sec:pf} gives the Pfaffian construction.
 Negative mass and zero modes are treated in Section~\ref{sec:mass}.
 Section~\ref{sec:extensions} discusses extensions and limitations.
-Appendix~\ref{app:lean} describes a Lean formalization of the phase
-argument and its precise scope.
+Appendix~\ref{app:lean} explains the scope and assumptions of the Lean
+formalization, covering the phase and modulus limits, the zeta
+determinant comparison, Pfaffians, and zero modes.
 
 \section{Geometric setting and analytic input}\label{sec:setup}
 
@@ -486,8 +488,24 @@ $-1/2<\Re s<1/2$. Since $1/\Gamma(s)=s+O(s^2)$,
 Equation~\eqref{eq:zeta-modulus} follows from \eqref{eq:amplitude}.
 \end{proof}
 
-This comparison is a consequence of the convergent construction;
-zeta regularization was not used to define the finite PV product.
+The finite PV product is defined independently of zeta regularization.
+
+\begin{remark}[Other regulator masses]\label{rem:regulators}
+Theorem~\ref{thm:main} also holds with masses $b_jM$ in
+\eqref{eq:g-def}, where $b_0=0$, $c_0=1$, and the remaining
+$b_j>0$ and $c_j\in\mathbb Z$ are fixed and satisfy
+\[
+ \sum_{j=1}^L c_j=-1,\qquad
+ \sum_{j=1}^L c_j b_j^k=0\quad(1\le k\le n).
+\]
+Indeed, the grouped logarithm is $O_M(|\lambda|^{-n-1})$ at infinity,
+and the Taylor expansions give $H_M,B_M=O_M(t^{(n+1)/2})$ at zero.
+The odd moments give the cancellations in Lemma~\ref{lem:heat-moments}.
+The bounds for $H_M$ and $B_M$ use $\sum_{j=1}^L|c_j|$ and
+$1+\sum_{j=1}^L|c_j|$ in place of $2^N-1$ and $2^N$, respectively.
+Positivity of the $b_j$ for $j\ge1$ preserves both pointwise limits,
+so the same dominated convergence arguments apply.
+\end{remark}
 
 \section{Pfaffians and Majorana fermions}\label{sec:pf}
 
@@ -582,8 +600,14 @@ requires $j$ odd, while
 \]
 shows that $\binom Nj$ is even when $N$ is even and $j$ is odd.
 The inverse Pfaffians can therefore be paired into inverse
-determinants. The spectral definition itself is already complete
-without a separate formal functional-integral representation.
+determinants. This pairing is where evenness of $N$ matters.
+For odd $N$, for instance, $c_N=-1$.
+
+The analytic arguments in Theorems~\ref{thm:main} and~\ref{thm:negative}
+also work for odd $N>n$. The moment identities then give
+$H_M,\widetilde H_M=O_M(t^{(N-1)/2})$ and $B_M=O_M(t^{(N+1)/2})$
+at zero, with $\widetilde H_M$ defined in \eqref{eq:H-negative}.
+Since $n$ is odd, $N-1>n$, so these orders suffice for integrability.
 
 \section{Negative physical mass and zero modes}\label{sec:mass}
 
@@ -602,7 +626,8 @@ take $c_j$ as in \eqref{eq:intro-c}. Define
  \qquad W_M(D)=\prod_{\lambda\in\spec D}
                        \prod_{j=0}^N(\lambda+\ii \mu_jM)^{c_j}.
 \end{equation}
-Thus the physical mass is $-M$ and all regulator masses are positive.
+The physical mass $-M$ and the positive regulator masses grow in
+magnitude simultaneously in the fixed ratios $-1:1:3:\cdots:(2N-1)$.
 For every $M>0$, this is an absolutely convergent nonzero product,
 including its factors at zero eigenvalues, and
 \begin{equation}\label{eq:negative-phase}
@@ -822,15 +847,31 @@ $O(t^{-L}e^{-c/t})$ for some $L$ and $c>0$.
 This proves the short-time integrability required in
 Proposition~\ref{prop:abstract}.
 
-The four-dimensional $\mathrm{Pin}^+$ Majorana system discussed in
-\cite[Section~4.5 and Appendices~A and~C]{Witten} provides the standard example of
-a nontrivial even-dimensional eta phase. With the operator and
-multiplicity conventions used there, the two $\mathrm{Pin}^+$
-structures on the round $\R P^4$ give $h=0$ and
-$\eta_D(0)=\pm1/4$. The negative-mass Pfaffian phase is accordingly
-$e^{\mp\ii\pi/8}$. This example uses the specified Pin structure
-and operator; parity of the dimension alone does not determine the
-answer.
+For the round $\R P^4$, take the spin cover $S^4$ with antipodal
+map $\tau$. In an oriented orthonormal frame, set
+\[
+ D_0=\ii\sum_{a=1}^4\gamma_a\nabla_a,\qquad
+ \widetilde\Gamma=\gamma_1\gamma_2\gamma_3\gamma_4,\qquad
+ \widetilde D=-\ii\widetilde\Gamma D_0
+\]
+as in \cite[Appendix~A.3, (A.20)--(A.22)]{Witten}.
+Either $\mathrm{Pin}^+$ lift $U_\tau$ reverses the signs of both
+$D_0$ and $\widetilde\Gamma$, hence commutes with $\widetilde D$.
+The unitary grading $\widetilde\Gamma$ anticommutes with $D_0$ and
+thus with $\widetilde D$. On invariant sections we obtain $D$.
+Since $\widetilde D^2=D_0^2$, positive scalar curvature and the
+Lichnerowicz formula give $h=0$.
+
+In the representation of \cite[Appendix~B.3, (B.14)--(B.17)]{Witten},
+let $\mathcal K$ denote complex conjugation. The antiunitary map
+$J=\mathcal K\gamma_2\widetilde\Gamma$ squares to $-1$ and commutes
+with each $\gamma_a$. It is therefore $\mathrm{Pin}^+$-equivariant
+and parallel. The two factors of $\ii$ in $\widetilde D$ cancel,
+so $J$ commutes with $\widetilde D$ and descends to a symmetry
+satisfying \eqref{eq:J}. For the two lifts, Witten obtains
+$\eta_D(0)=\pm1/4$ \cite[Sections~4.3, 4.5 and Appendix~C]{Witten}.
+Proposition~\ref{prop:abstract} thus gives the negative-mass
+Pfaffian phase $e^{\mp\ii\pi/8}$.
 
 \subsection{Chiral fields, boundaries, and finite local terms}
 
@@ -847,16 +888,16 @@ estimates must likewise be supplied. Our main theorem is for closed
 manifolds. Finally, a finite imaginary local term in the effective
 action can change a phase. All equalities in this paper refer to
 the mass sign \eqref{eq:mass-sign} and the explicitly specified PV
-normalization. Independence of $N$ in Theorem~\ref{thm:main} is an
-independence within that family of schemes, not a statement about
-arbitrary finite counterterms.
+normalization. The independence of regulator choices in
+Remark~\ref{rem:regulators} assumes that no additional finite
+counterterms are introduced.
 
 \section{Discussion}
 
 The construction separates the ultraviolet cancellation from the
-spectral asymmetry. Finite differences make the combined rational
-spectral factor trace class at each regulator scale. The eta
-invariant then enters through an absolutely convergent heat integral,
+spectral asymmetry. Finite differences ensure that $g_M(D)-1$ is
+trace class for every $M>0$. The eta invariant then enters through
+an absolutely convergent heat integral,
 and the Bismut--Freed estimate justifies passage to infinite mass.
 In odd dimensions the same regulator moments annihilate the
 divergent heat terms in the modulus, yielding the conventional
@@ -881,7 +922,7 @@ distinction from the determinant-line constructions of \cite{DF,FM}.
 
 The convergence arguments of Sections~\ref{sec:main}, \ref{sec:pf} and~\ref{sec:mass} have been formalized in
 Lean~4 \cite{Lean4} with mathlib \cite{mathlib}; the source of the version
-described here is available at \url{https://github.com/satshi/pv-eta/tree/v1.0}. The formal statement is
+described here is available at \url{https://github.com/satshi/pv-eta/tree/v1.1}. The formal statement is
 abstract: it takes a sequence $(\lambda_k)$ of nonzero real numbers,
 counted with full complex multiplicity, and a regulator with positive
 scales $b_j$ and real weights $c_j$, $1\le j\le N$, satisfying
@@ -929,9 +970,13 @@ formally verified with $\eta_D(0)$ itself, defined as the value at $0$ of
 the continued eta function.
 
 The phase part of Theorem~\ref{thm:negative} is formalized as well. For
-$\lambda\ne0$, the normalized factor $\prod_j(\lambda+\ii\mu_jM)^{c_j}$ equals
-$\exp(2\ii\widetilde\Theta_M(\lambda))$, where $\widetilde\Theta_M$ is the arctangent
-sum of an auxiliary regulator with positive scales $|\mu_j|$ and weights
+$\lambda\ne0$, we have
+\[
+ \ph\!\left(\prod_{j=0}^N(\lambda+\ii\mu_jM)^{c_j}\right)
+ =\exp\!\left(2\ii\widetilde\Theta_M(\lambda)\right),
+\]
+where $\widetilde\Theta_M$ is the arctangent sum of an auxiliary
+regulator with positive scales $|\mu_j|$ and weights
 $c_j\sgn(\mu_j)/2$. These weights sum to $-1$, and the auxiliary kernel is
 $\widetilde H_M/2$, so the results above apply to it. The identity
 $\sum_jc_j\mu_j^k=0$ for $k<N$ is proved, and for even $N$ the Weyl and
@@ -1005,8 +1050,12 @@ The hypotheses are also shown to be consistent. If
 $\sum_k|\lambda_k|^{-1}<\infty$, the first two hold for every regulator;
 for the spectrum $\{1\}\cup\{\pm2^{m+1}:m\ge0\}$ all three hold,
 $\eta_{\mathrm{heat}}=1$, and the normalized product tends to
-$e^{-\ii\pi/2}$. This toy spectrum does not satisfy the Weyl estimate of a
-Dirac operator; it serves only as a consistency and sign check.
+$e^{-\ii\pi/2}$. This toy spectrum satisfies the upper bounds in
+\eqref{eq:weyl}. Its counting function is $1+2\lfloor\log_2\Lambda\rfloor$
+for $\Lambda\ge1$, whereas the counting function of a geometric Dirac
+operator is asymptotic to $C\Lambda^n$ with $C>0$.
+Moreover, $T(t)=e^{-t}$ fails the $O(t^{1/2})$ bound in \eqref{eq:BF}.
+The example serves as a consistency and sign check.
 
 The following are \emph{not} formalized: the Weyl estimate
 \eqref{eq:weyl} and Theorem~\ref{thm:BF} for a geometric Dirac operator,
@@ -1019,7 +1068,6 @@ only global axioms used are the standard
 foundations of Lean (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).
 
-\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{PV}
